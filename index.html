@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#122230" />
-  <title>ยูโรนักผจญภัย — WordQuest ครบทุกคำ (SVG)</title>
+  <title>ยูโรนักผจญภัย — WordQuest 20 ตา</title>
   <style>
     :root {
       --bg: #122230;
-      --panel: #1a3145;
       --accent: #ffd166;
       --euro: #ff70a6;
       --dad: #4cc9f0;
@@ -40,50 +39,19 @@
       font-weight: 700;
       font-size: 13px;
     }
-    .controls-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      width: 100%;
-      justify-content: space-between;
-    }
+    .controls-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; justify-content: space-between; }
     .btn, select {
-      background: var(--accent);
-      color: #132230;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 12px;
-      min-height: 36px;
+      background: var(--accent); color: #132230; border: none; border-radius: 10px;
+      padding: 8px 11px; font-weight: 800; cursor: pointer; font-size: 12px; min-height: 36px;
     }
     select { background: #e9f2f8; }
     .btn.secondary { background: #2c5270; color: #fff; }
-    .btn:active { transform: scale(0.97); }
-
     .board-wrap {
-      width: 100%;
-      max-width: 860px;
-      background: rgba(16, 31, 44, 0.92);
-      border: 2px solid rgba(255,255,255,0.14);
-      border-radius: 16px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      width: 100%; max-width: 860px; background: rgba(16, 31, 44, 0.92);
+      border: 2px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .board-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: #cfe3f2;
-      font-weight: 700;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .board-title { display: flex; justify-content: space-between; font-size: 12px; color: #cfe3f2; font-weight: 700; flex-wrap: wrap; gap: 6px; }
     .bars { display: flex; flex-direction: column; gap: 5px; }
     .bar-row { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; }
     .bar-label { width: 52px; flex-shrink: 0; }
@@ -91,99 +59,59 @@
     .bar-fill { height: 100%; width: 0%; transition: width 0.25s ease; border-radius: 999px; }
     .bar-fill.euro { background: var(--euro); }
     .bar-fill.dad { background: var(--dad); }
-
     .track-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
     .track { display: grid; grid-template-columns: repeat(21, minmax(42px, 1fr)); gap: 4px; min-width: 720px; }
     .tile {
-      height: 46px;
-      border-radius: 9px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      color: #9ec0d8;
-      position: relative;
+      height: 46px; border-radius: 9px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 11px; color: #9ec0d8; position: relative;
     }
     .tile.checkpoint { border-color: rgba(255,209,102,0.55); color: #ffd166; font-weight: 700; }
-    .tile.goal { background: linear-gradient(135deg, #ffd166, #f4a261); color: #132230; font-weight: 900; border-color: #fff3b0; }
+    .tile.goal { background: linear-gradient(135deg, #ffd166, #f4a261); color: #132230; font-weight: 900; }
     .tokens { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; pointer-events: none; }
-    .token { padding: 1px 5px; border-radius: 999px; font-size: 9px; font-weight: 900; color: #0d1b26; line-height: 1.2; }
+    .token { padding: 1px 5px; border-radius: 999px; font-size: 9px; font-weight: 900; color: #0d1b26; }
     .token.euro { background: var(--euro); }
     .token.dad { background: var(--dad); }
 
     .game-card {
-      width: 100%;
-      max-width: 860px;
-      background: rgba(22, 42, 60, 0.95);
-      border: 2px solid rgba(255,255,255,0.15);
-      border-radius: 18px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 14px;
-      align-items: center;
+      width: 100%; max-width: 860px; background: rgba(22, 42, 60, 0.95);
+      border: 2px solid rgba(255,255,255,0.15); border-radius: 18px; padding: 12px;
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: center;
     }
-    @media (max-width: 720px) { .game-card { grid-template-columns: 1fr; gap: 12px; } }
+    @media (max-width: 720px) { .game-card { grid-template-columns: 1fr; } }
 
     .card-visual {
-      border-radius: 16px;
-      border: 2px solid rgba(255,209,102,0.45);
-      background: linear-gradient(180deg, #f4f9fc, #dcebf5);
-      min-height: 225px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: center;
-      box-shadow: inset 0 0 0 4px rgba(255,255,255,0.65);
+      border-radius: 16px; border: 2px solid rgba(255,209,102,0.45);
+      background: #ffffff; min-height: 230px; padding: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
     }
-    .svg-stage { width: 100%; max-width: 245px; height: 155px; display: flex; align-items: center; justify-content: center; }
-    .svg-stage svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 10px rgba(18, 34, 48, 0.16)); }
-    .card-caption {
-      font-size: 13px;
-      font-weight: 800;
-      color: #1a3a52;
-      background: rgba(255,255,255,0.88);
-      padding: 4px 12px;
-      border-radius: 999px;
-      min-height: 26px;
-      display: inline-flex;
-      align-items: center;
+    .card-visual img {
+      max-width: 100%; max-height: 165px; object-fit: contain; border-radius: 12px; display: none;
     }
+    .card-visual.has-img img { display: block; }
+    .card-visual.has-img .fallback-clue { display: none; }
+    .fallback-clue {
+      display: flex; flex-direction: column; align-items: center; gap: 6px; color: #16324a;
+      background: #eef6fc; border: 2px dashed #7fb3d5; border-radius: 14px; padding: 22px 16px; width: 100%;
+    }
+    .fallback-clue .th-big { font-size: 28px; font-weight: 900; color: #0f2942; }
+    .fallback-clue .sub { font-size: 13px; color: #476885; font-weight: 700; }
+    .card-caption { font-size: 13px; font-weight: 800; color: #1a3a52; background: #eef6fc; padding: 4px 12px; border-radius: 999px; }
 
     .quiz-panel { display: flex; flex-direction: column; gap: 10px; }
-    .turn-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .turn-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; }
+    .turn-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .turn-badge { padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; }
     .turn-badge.euro { background: rgba(255,112,166,0.2); color: var(--euro); border: 1px solid var(--euro); }
     .turn-badge.dad { background: rgba(76,201,240,0.2); color: var(--dad); border: 1px solid var(--dad); }
     .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .choice-btn {
-      background: #223f59;
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.18);
-      border-radius: 14px;
-      padding: 14px 10px;
-      min-height: 62px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.25;
+      background: #223f59; color: #fff; border: 2px solid rgba(255,255,255,0.18);
+      border-radius: 14px; padding: 14px 10px; min-height: 62px; font-size: 16px; font-weight: 800; cursor: pointer;
     }
-    .choice-btn:active { transform: scale(0.97); }
-    .choice-btn.correct { background: var(--ok); color: #092015; border-color: #b7e4c7; }
-    .choice-btn.wrong { background: var(--bad); color: #fff; border-color: #ffb3b6; }
+    .choice-btn.correct { background: var(--ok); color: #092015; }
+    .choice-btn.wrong { background: var(--bad); color: #fff; }
     .feedback { min-height: 36px; font-size: 13px; font-weight: 700; color: #d8ecfa; line-height: 1.45; }
-
-    .modal { position: fixed; inset: 0; background: rgba(8, 16, 24, 0.86); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+    .modal { position: fixed; inset: 0; background: rgba(8,16,24,0.86); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
     .hidden { display: none !important; }
     .modal-box { background: #183044; border: 2px solid var(--accent); border-radius: 20px; padding: 24px; max-width: 420px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 12px; }
   </style>
@@ -197,11 +125,6 @@
           <option value="2p">ยูโร vs พ่อ</option>
           <option value="1p">คนเดียว</option>
         </select>
-        <select id="poolSelect">
-          <option value="all">ทุกคำใน PDF</option>
-          <option value="illustrated">เฉพาะภาพวาดละเอียด</option>
-          <option value="starter">คำง่าย</option>
-        </select>
         <button id="speakBtn" class="btn secondary">🔊 ฟังเสียง</button>
         <button id="restartBtn" class="btn">เริ่มใหม่</button>
       </div>
@@ -214,24 +137,22 @@
       <span id="posSummary">ยูโร: 0/20 · พ่อ: 0/20</span>
     </div>
     <div class="bars">
-      <div class="bar-row">
-        <span class="bar-label" style="color:var(--euro);">ยูโร</span>
-        <div class="bar-track"><div id="barEuro" class="bar-fill euro"></div></div>
-      </div>
-      <div id="dadBarRow" class="bar-row">
-        <span class="bar-label" style="color:var(--dad);">พ่อ</span>
-        <div class="bar-track"><div id="barDad" class="bar-fill dad"></div></div>
-      </div>
+      <div class="bar-row"><span class="bar-label" style="color:var(--euro);">ยูโร</span><div class="bar-track"><div id="barEuro" class="bar-fill euro"></div></div></div>
+      <div id="dadBarRow" class="bar-row"><span class="bar-label" style="color:var(--dad);">พ่อ</span><div class="bar-track"><div id="barDad" class="bar-fill dad"></div></div></div>
     </div>
     <div class="track-scroll"><div id="track" class="track"></div></div>
   </div>
 
   <div class="game-card">
-    <div class="card-visual">
-      <div id="svgStage" class="svg-stage"></div>
-      <div id="cardCaption" class="card-caption">ทายคำศัพท์จากภาพ</div>
+    <div id="cardVisual" class="card-visual">
+      <img id="cardImg" alt="ภาพโจทย์" />
+      <div class="fallback-clue">
+        <div class="sub">คำใบ้ภาษาไทย</div>
+        <div id="thBig" class="th-big">ชายหาด</div>
+        <div class="sub">วางรูปในโฟลเดอร์ images/ เพื่อโชว์รูปจริง</div>
+      </div>
+      <div id="cardCaption" class="card-caption">ทายคำศัพท์ภาษาอังกฤษ</div>
     </div>
-
     <div class="quiz-panel">
       <div class="turn-row">
         <div id="turnBadge" class="turn-badge euro">ตาของ ยูโร</div>
@@ -245,288 +166,61 @@
   <div id="winModal" class="modal hidden">
     <div class="modal-box">
       <h2 id="winTitle" style="margin:0;color:var(--accent);font-size:26px;">🏆 เข้าเส้นชัยแล้ว!</h2>
-      <p id="winDesc" style="margin:0;line-height:1.5;color:#dcecf7;"></p>
+      <p id="winDesc" style="margin:0;color:#dcecf7;"></p>
       <button id="playAgainBtn" class="btn" style="padding:13px 20px;font-size:16px;">เล่นอีกรอบ</button>
     </div>
   </div>
 
   <script>
     const GOAL = 20;
-
-    // ภาพ SVG เฉพาะคำศัพท์หลัก (รายละเอียดสูง)
-    const ART = {
-      Beach: `<svg viewBox="0 0 220 140"><rect width="220" height="92" rx="14" fill="#7dd3fc"/><rect y="86" width="220" height="54" rx="10" fill="#fde68a"/><circle cx="176" cy="36" r="18" fill="#facc15"/><path d="M52 88 V34" stroke="#92400e" stroke-width="5" stroke-linecap="round"/><path d="M52 34 Q22 30 14 54 Q38 46 52 44 Q74 32 94 52 Q72 42 52 44" fill="#ef4444"/><path d="M52 34 Q36 22 24 34" fill="#22c55e"/></svg>`,
-      Towel: `<svg viewBox="0 0 220 140"><rect x="44" y="28" width="132" height="84" rx="14" fill="#38bdf8"/><rect x="44" y="38" width="132" height="14" fill="#e0f2fe"/><rect x="44" y="88" width="132" height="14" fill="#e0f2fe"/><path d="M150 28 V112" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 5"/></svg>`,
-      Shell: `<svg viewBox="0 0 220 140"><path d="M110 114 L46 62 Q48 24 110 22 Q172 24 174 62 Z" fill="#fda4af" stroke="#e11d48" stroke-width="4"/><path d="M110 114 L76 34 M110 114 L110 24 M110 114 L144 34" stroke="#be123c" stroke-width="3" stroke-linecap="round"/><path d="M62 114 H158" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/></svg>`,
-      Sunglasses: `<svg viewBox="0 0 220 140"><path d="M36 52 H184" stroke="#334155" stroke-width="7" stroke-linecap="round"/><rect x="34" y="48" width="64" height="46" rx="16" fill="#0f172a"/><rect x="122" y="48" width="64" height="46" rx="16" fill="#0f172a"/><path d="M98 62 H122" stroke="#0f172a" stroke-width="8"/><path d="M48 60 L66 82 M136 60 L154 82" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/></svg>`,
-      Sand: `<svg viewBox="0 0 220 140"><path d="M36 112 Q110 38 184 112 Z" fill="#f59e0b"/><path d="M58 112 Q110 64 162 112 Z" fill="#fcd34d"/><circle cx="88" cy="96" r="3" fill="#b45309"/><circle cx="132" cy="98" r="3" fill="#b45309"/><circle cx="110" cy="84" r="3" fill="#b45309"/></svg>`,
-      Children: `<svg viewBox="0 0 220 140"><circle cx="76" cy="48" r="18" fill="#fdba74"/><path d="M54 116 V86 Q54 68 76 68 Q98 68 98 86 V116 Z" fill="#38bdf8"/><circle cx="144" cy="48" r="18" fill="#fdba74"/><path d="M122 116 V86 Q122 68 144 68 Q166 68 166 86 V116 Z" fill="#f472b6"/></svg>`,
-      Tube: `<svg viewBox="0 0 220 140"><rect x="78" y="28" width="64" height="82" rx="14" fill="#60a5fa" stroke="#1d4ed8" stroke-width="4"/><rect x="94" y="14" width="32" height="16" rx="4" fill="#1e293b"/><rect x="86" y="102" width="48" height="12" rx="3" fill="#dbeafe"/></svg>`,
-      Float: `<svg viewBox="0 0 220 140"><rect y="82" width="220" height="58" rx="10" fill="#38bdf8"/><circle cx="110" cy="74" r="34" fill="#f8fafc" stroke="#ef4444" stroke-width="14"/><circle cx="110" cy="74" r="14" fill="#7dd3fc"/></svg>`,
-      Race: `<svg viewBox="0 0 220 140"><path d="M36 116 H184" stroke="#94a3b8" stroke-width="5"/><circle cx="84" cy="46" r="12" fill="#fdba74"/><path d="M84 58 L74 88 L56 108 M74 88 L98 106 M82 68 L104 78" stroke="#ef4444" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="144" cy="46" r="12" fill="#fdba74"/><path d="M144 58 L134 88 L116 108 M134 88 L158 106 M142 68 L164 78" stroke="#2563eb" stroke-width="7" stroke-linecap="round" fill="none"/></svg>`,
-      Whistle: `<svg viewBox="0 0 220 140"><path d="M62 72 Q62 38 102 38 H168 V64 H136 A38 38 0 1 1 62 72 Z" fill="#ef4444"/><circle cx="94" cy="76" r="13" fill="#fee2e2"/></svg>`,
-      Live: `<svg viewBox="0 0 220 140"><path d="M44 68 L110 22 L176 68 V120 H44 Z" fill="#fde68a" stroke="#b45309" stroke-width="4"/><path d="M32 72 L110 18 L188 72" stroke="#dc2626" stroke-width="10" stroke-linecap="round" fill="none"/><rect x="94" y="82" width="32" height="38" rx="4" fill="#92400e"/></svg>`,
-      "On Land": `<svg viewBox="0 0 220 140"><rect width="220" height="96" rx="14" fill="#bae6fd"/><rect y="88" width="220" height="52" rx="10" fill="#4ade80"/><rect x="148" y="54" width="14" height="44" rx="4" fill="#78350f"/><circle cx="155" cy="44" r="24" fill="#16a34a"/><ellipse cx="78" cy="82" rx="28" ry="20" fill="#94a3b8"/></svg>`,
-      River: `<svg viewBox="0 0 220 140"><rect width="220" height="140" rx="14" fill="#86efac"/><path d="M126 0 Q82 44 132 76 Q178 104 112 140 L176 140 Q210 100 162 66 Q128 38 178 0 Z" fill="#0ea5e9"/></svg>`,
-      Say: `<svg viewBox="0 0 220 140"><circle cx="70" cy="64" r="22" fill="#fdba74"/><path d="M40 122 Q70 92 100 122" fill="#38bdf8"/><path d="M108 32 H178 Q192 32 192 46 V74 Q192 88 178 88 H134 L112 104 L118 88 H108 Q94 88 94 74 V46 Q94 32 108 32 Z" fill="#fff" stroke="#0284c7" stroke-width="4"/></svg>`,
-      Stay: `<svg viewBox="0 0 220 140"><rect x="38" y="68" width="144" height="44" rx="10" fill="#cbd5e1"/><rect x="46" y="54" width="42" height="22" rx="10" fill="#f8fafc"/><rect x="86" y="62" width="96" height="32" rx="8" fill="#60a5fa"/><circle cx="67" cy="46" r="14" fill="#fdba74"/></svg>`,
-      Mask: `<svg viewBox="0 0 220 140"><path d="M58 56 Q34 56 34 72 Q34 88 58 88 M162 56 Q186 56 186 72 Q186 88 162 88" stroke="#64748b" stroke-width="5" fill="none"/><rect x="56" y="40" width="108" height="64" rx="18" fill="#7dd3fc" stroke="#0284c7" stroke-width="4"/></svg>`,
-      City: `<svg viewBox="0 0 220 140"><rect x="28" y="54" width="44" height="72" rx="4" fill="#475569"/><rect x="80" y="24" width="56" height="102" rx="4" fill="#334155"/><rect x="144" y="46" width="48" height="80" rx="4" fill="#64748b"/></svg>`,
-      Life: `<svg viewBox="0 0 220 140"><path d="M110 122 C44 82 40 28 82 28 C98 28 106 38 110 46 C114 38 122 28 138 28 C180 28 176 82 110 122 Z" fill="#ef4444"/><path d="M62 74 H88 L98 54 L110 92 L122 66 L132 74 H158" stroke="#fff" stroke-width="5" fill="none"/></svg>`,
-      Bridge: `<svg viewBox="0 0 220 140"><rect y="94" width="220" height="46" fill="#38bdf8"/><path d="M18 86 Q110 38 202 86" stroke="#92400e" stroke-width="14" fill="none"/></svg>`,
-      Shop: `<svg viewBox="0 0 220 140"><rect x="44" y="56" width="132" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="4"/><path d="M36 58 L50 30 H170 L184 58 Z" fill="#ef4444"/></svg>`,
-      "Traffic Lights": `<svg viewBox="0 0 220 140"><rect x="82" y="14" width="56" height="112" rx="16" fill="#1e293b"/><circle cx="110" cy="38" r="13" fill="#ef4444"/><circle cx="110" cy="70" r="13" fill="#facc15"/><circle cx="110" cy="102" r="13" fill="#22c55e"/></svg>`,
-      Helicopter: `<svg viewBox="0 0 220 140"><path d="M34 30 H164" stroke="#334155" stroke-width="6"/><rect x="64" y="52" width="76" height="44" rx="20" fill="#ef4444"/><path d="M138 72 L192 60 V84 Z" fill="#ef4444"/><path d="M56 108 H148" stroke="#334155" stroke-width="5"/></svg>`,
-      Balloon: `<svg viewBox="0 0 220 140"><ellipse cx="86" cy="58" rx="28" ry="34" fill="#f43f5e"/><ellipse cx="136" cy="52" rx="26" ry="32" fill="#38bdf8"/></svg>`,
-      Stairs: `<svg viewBox="0 0 220 140"><path d="M36 114 H76 V92 H116 V70 H156 V48 H188 V114 Z" fill="#94a3b8"/></svg>`,
-      Rain: `<svg viewBox="0 0 220 140"><ellipse cx="92" cy="54" rx="34" ry="24" fill="#cbd5e1"/><ellipse cx="132" cy="50" rx="36" ry="26" fill="#e2e8f0"/><path d="M78 88 L68 114 M110 88 L100 114 M142 88 L132 114" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/></svg>`,
-      Star: `<svg viewBox="0 0 220 140"><polygon points="110,18 133,54 175,60 144,89 152,130 110,110 68,130 76,89 45,60 87,54" fill="#facc15" stroke="#eab308" stroke-width="4"/></svg>`,
-      Stop: `<svg viewBox="0 0 220 140"><polygon points="82,22 138,22 172,56 172,102 138,132 82,132 48,102 48,56" fill="#dc2626" stroke="#fff" stroke-width="5"/><text x="110" y="86" text-anchor="middle" fill="#fff" font-size="30" font-weight="900">STOP</text></svg>`,
-      Night: `<svg viewBox="0 0 220 140"><rect width="220" height="140" rx="14" fill="#0f172a"/><path d="M126 28 A42 42 0 1 0 154 96 A34 34 0 1 1 126 28 Z" fill="#fde047"/></svg>`,
-      Torch: `<svg viewBox="0 0 220 140"><polygon points="56,64 114,44 114,96 56,76" fill="#475569"/><rect x="114" y="54" width="44" height="32" rx="8" fill="#1e293b"/><path d="M168 48 L192 34 M172 70 H198 M168 92 L192 106" stroke="#facc15" stroke-width="6" stroke-linecap="round"/></svg>`,
-      Fork: `<svg viewBox="0 0 220 140"><path d="M84 24 V66 M110 24 V66 M136 24 V66 M84 66 Q110 82 136 66 M110 76 V124" stroke="#334155" stroke-width="9" stroke-linecap="round" fill="none"/></svg>`,
-      Trophy: `<svg viewBox="0 0 220 140"><path d="M68 30 H152 V64 Q152 94 110 98 Q68 94 68 64 Z" fill="#facc15"/><rect x="101" y="98" width="18" height="18" fill="#ca8a04"/><rect x="76" y="116" width="68" height="10" rx="4" fill="#eab308"/></svg>`,
-      Camera: `<svg viewBox="0 0 220 140"><rect x="38" y="42" width="144" height="74" rx="16" fill="#334155"/><circle cx="110" cy="79" r="24" fill="#38bdf8" stroke="#f8fafc" stroke-width="5"/></svg>`,
-      Circle: `<svg viewBox="0 0 220 140"><circle cx="110" cy="70" r="46" fill="#38bdf8" stroke="#0284c7" stroke-width="6"/></svg>`,
-      Triangle: `<svg viewBox="0 0 220 140"><polygon points="110,22 168,116 52,116" fill="#4ade80" stroke="#16a34a" stroke-width="6"/></svg>`,
-      Square: `<svg viewBox="0 0 220 140"><rect x="64" y="24" width="92" height="92" rx="10" fill="#fbbf24" stroke="#d97706" stroke-width="6"/></svg>`,
-      Pentagon: `<svg viewBox="0 0 220 140"><polygon points="110,20 166,60 144,122 76,122 54,60" fill="#86efac" stroke="#16a34a" stroke-width="5"/></svg>`,
-      Hexagon: `<svg viewBox="0 0 220 140"><polygon points="110,18 164,46 164,96 110,124 56,96 56,46" fill="#67e8f9" stroke="#0891b2" stroke-width="5"/></svg>`,
-      Cylinder: `<svg viewBox="0 0 220 140"><rect x="66" y="34" width="88" height="74" fill="#fb923c"/><ellipse cx="110" cy="34" rx="44" ry="14" fill="#fed7aa" stroke="#ea580c" stroke-width="4"/><ellipse cx="110" cy="108" rx="44" ry="14" fill="#ea580c"/></svg>`,
-      Cuboid: `<svg viewBox="0 0 220 140"><rect x="52" y="44" width="96" height="68" fill="#60a5fa"/><polygon points="52,44 82,22 178,22 148,44" fill="#93c5fd"/><polygon points="148,44 178,22 178,90 148,112" fill="#2563eb"/></svg>`,
-      Sphere: `<svg viewBox="0 0 220 140"><circle cx="110" cy="70" r="46" fill="#a78bfa"/><ellipse cx="94" cy="54" rx="14" ry="10" fill="#ddd6fe" opacity="0.7"/></svg>`,
-      Magnet: `<svg viewBox="0 0 220 140"><path d="M64 42 V84 A46 46 0 0 0 156 84 V42" stroke="#ef4444" stroke-width="24" fill="none"/><rect x="52" y="34" width="24" height="18" fill="#cbd5e1"/><rect x="144" y="34" width="24" height="18" fill="#cbd5e1"/></svg>`,
-      Space: `<svg viewBox="0 0 220 140"><rect width="220" height="140" rx="14" fill="#090d16"/><polygon points="110,24 134,74 124,104 96,104 86,74" fill="#f8fafc"/><polygon points="99,104 110,130 121,104" fill="#facc15"/></svg>`,
-      Planet: `<svg viewBox="0 0 220 140"><circle cx="110" cy="70" r="34" fill="#fb923c"/><ellipse cx="110" cy="70" rx="68" ry="16" transform="rotate(-18 110 70)" stroke="#fde047" stroke-width="7" fill="none"/></svg>`
-    };
-
-    // คลังคำศัพท์จากไฟล์ WordQuest PDF (รวมครบทุกคำ)
-    const WORDQUEST_VOCAB = [
-      { word: 'Beach', read: 'บีช', th: 'ชายหาด', cat: 'place' },
-      { word: 'Towel', read: 'ทาวเอิล', th: 'ผ้าเช็ดตัว', cat: 'object' },
-      { word: 'Shell', read: 'เชลล์', th: 'เปลือกหอย', cat: 'nature' },
-      { word: 'Sunglasses', read: 'ชันกลาสซิส', th: 'แว่นกันแดด', cat: 'object' },
-      { word: 'Sand', read: 'แซนด์', th: 'ทราย', cat: 'nature' },
-      { word: 'Children', read: 'ชิลเดร็น', th: 'เด็กๆ', cat: 'people' },
-      { word: 'Tube', read: 'ทูบ', th: 'หลอด', cat: 'object' },
-      { word: 'Float', read: 'โฟลต', th: 'ลอย', cat: 'science' },
-      { word: 'Race', read: 'เรซ', th: 'แข่งขัน', cat: 'action' },
-      { word: 'Whistle', read: 'วิสเซิล', th: 'นกหวีด', cat: 'object' },
-      { word: 'Live', read: 'ลิฟ', th: 'อาศัยอยู่', cat: 'action' },
-      { word: 'On Land', read: 'ออน แลนด์', th: 'บนบก', cat: 'place' },
-      { word: 'River', read: 'ริเวอร์', th: 'แม่น้ำ', cat: 'nature' },
-      { word: 'Say', read: 'เซย์', th: 'พูด', cat: 'action' },
-      { word: 'Stay', read: 'สเตย์', th: 'พักอยู่', cat: 'action' },
-      { word: 'Mask', read: 'แมสก์', th: 'หน้ากาก', cat: 'object' },
-      { word: 'City', read: 'ซิดี', th: 'เมืองใหญ่', cat: 'place' },
-      { word: 'Life', read: 'ไลฟ์', th: 'ชีวิต', cat: 'science' },
-      { word: 'Bridge', read: 'บริดจ์', th: 'สะพาน', cat: 'place' },
-      { word: 'Shop', read: 'ช็อป', th: 'ร้านค้า / ซื้อของ', cat: 'place' },
-      { word: 'Pavement', read: 'เพฟเมินต์', th: 'ทางเท้า', cat: 'place' },
-      { word: 'Market', read: 'มาร์เก็ต', th: 'ตลาด', cat: 'place' },
-      { word: 'Traffic Lights', read: 'แทรฟฟิก ไลตส์', th: 'สัญญาณไฟจราจร', cat: 'object' },
-      { word: 'Near', read: 'เนียร์', th: 'ใกล้', cat: 'science' },
-      { word: 'Far', read: 'ฟาร์', th: 'ไกล', cat: 'science' },
-      { word: 'Opposite', read: 'ออพโพซิต', th: 'ตรงข้าม', cat: 'science' },
-      { word: 'High', read: 'ไฮ', th: 'สูง', cat: 'science' },
-      { word: 'Low', read: 'โล', th: 'ต่ำ', cat: 'science' },
-      { word: 'Helicopter', read: 'เฮลิคอปเทอร์', th: 'เฮลิคอปเตอร์', cat: 'object' },
-      { word: 'Escalator', read: 'เอสคะเลเทอร์', th: 'บันไดเลื่อน', cat: 'place' },
-      { word: 'Balloon', read: 'บะลูน', th: 'บอลลูน', cat: 'object' },
-      { word: 'Stairs', read: 'สแตร์ช', th: 'บันได', cat: 'place' },
-      { word: 'Floor', read: 'ฟลอร์', th: 'พื้น', cat: 'place' },
-      { word: 'Soft', read: 'ซอฟต์', th: 'อ่อนนุ่ม', cat: 'science' },
-      { word: 'Toy', read: 'ทอย', th: 'ของเล่น', cat: 'object' },
-      { word: 'Bat', read: 'แบต', th: 'ไม้ตี / ค้างคาว', cat: 'nature' },
-      { word: 'Brother', read: 'บรัธเธอร์', th: 'พี่ชาย / น้องชาย', cat: 'people' },
-      { word: 'Sister', read: 'ซิสเทอร์', th: 'พี่สาว / น้องสาว', cat: 'people' },
-      { word: 'Grandmother', read: 'แกรนด์มัธเธอร์', th: 'คุณย่า / คุณยาย', cat: 'people' },
-      { word: 'Rain', read: 'เรน', th: 'ฝน / ฝนตก', cat: 'nature' },
-      { word: 'Tear', read: 'เทียร์ / แทร์', th: 'น้ำตา / ฉีกขาด', cat: 'action' },
-      { word: 'Year', read: 'เยียร์', th: 'ปี', cat: 'math' },
-      { word: 'Star', read: 'สตาร์', th: 'ดวงดาว', cat: 'nature' },
-      { word: 'Stop', read: 'สต็อป', th: 'หยุด', cat: 'action' },
-      { word: 'Cross', read: 'ครอส', th: 'ข้าม', cat: 'action' },
-      { word: 'Sign', read: 'ไซน์', th: 'เครื่องหมาย', cat: 'object' },
-      { word: 'Action', read: 'แอ็กชัน', th: 'ท่าทาง', cat: 'action' },
-      { word: 'Read', read: 'รีด', th: 'อ่าน', cat: 'action' },
-      { word: 'Write', read: 'ไรต์', th: 'เขียน', cat: 'action' },
-      { word: 'Night', read: 'ไนต์', th: 'กลางคืน', cat: 'nature' },
-      { word: 'Torch', read: 'ทอร์ช', th: 'ไฟฉาย', cat: 'object' },
-      { word: 'Tie', read: 'ไท', th: 'เน็คไท', cat: 'object' },
-      { word: 'Light', read: 'ไลต์', th: 'แสงสว่าง / เบา', cat: 'science' },
-      { word: 'Fork', read: 'ฟอร์ก', th: 'ส้อม', cat: 'object' },
-      { word: 'Horn', read: 'ฮอร์น', th: 'เขา', cat: 'nature' },
-      { word: 'Storm', read: 'สตอร์ม', th: 'พายุ', cat: 'nature' },
-      { word: 'Nice', read: 'ไนซ์', th: 'ดี / สวย', cat: 'science' },
-      { word: 'Take Photos', read: 'เทค โฟโทช', th: 'ถ่ายรูป', cat: 'action' },
-      { word: 'Hobby', read: 'ฮอบบี', th: 'งานอดิเรก', cat: 'action' },
-      { word: 'Throw', read: 'โธร', th: 'ขว้าง / ปา', cat: 'action' },
-      { word: 'Hit', read: 'ฮิต', th: 'ตี', cat: 'action' },
-      { word: 'Like', read: 'ไลก์', th: 'ชอบ', cat: 'action' },
-      { word: 'Watch', read: 'วอตช์', th: 'ดู', cat: 'action' },
-      { word: 'Trophy', read: 'โทรฟี', th: 'ถ้วยรางวัล', cat: 'object' },
-      { word: 'Thick', read: 'ธิก', th: 'หนา', cat: 'science' },
-      { word: 'Round', read: 'ราวนด์', th: 'กลม / รอบๆ', cat: 'math' },
-      { word: 'Hard', read: 'ฮาร์ด', th: 'แข็ง / ยาก', cat: 'science' },
-      { word: 'Camera', read: 'แคเมอรา', th: 'กล้องถ่ายรูป', cat: 'object' },
-      { word: 'Listen', read: 'ลิสเซิน', th: 'ฟัง', cat: 'action' },
-      { word: 'Material', read: 'มะเทียเรียล', th: 'วัสดุ', cat: 'science' },
-      { word: 'Metal', read: 'เมทัล', th: 'โลหะ', cat: 'science' },
-      { word: 'Waterproof', read: 'วอเทอร์พรูฟ', th: 'กันน้ำ', cat: 'science' },
-      { word: 'Change', read: 'เชนจ์', th: 'เปลี่ยน', cat: 'action' },
-      { word: 'Fabric', read: 'แฟบริก', th: 'ผ้า / สิ่งทอ', cat: 'science' },
-      { word: 'Wood', read: 'วุด', th: 'ไม้', cat: 'science' },
-      { word: 'Plastic', read: 'พลาสติก', th: 'พลาสติก', cat: 'science' },
-      { word: 'Paper', read: 'เพเพอร์', th: 'กระดาษ', cat: 'science' },
-      { word: 'Eat', read: 'อีต', th: 'กิน', cat: 'action' },
-      { word: 'Crawl', read: 'ครอล', th: 'คลาน', cat: 'action' },
-      { word: 'Twist', read: 'ทวิสต์', th: 'บิดเป็นเกลียว', cat: 'action' },
-      { word: 'Stretch', read: 'สเตรตช์', th: 'ยืดออก', cat: 'action' },
-      { word: 'Spin', read: 'สปิน', th: 'หมุน', cat: 'action' },
-      { word: 'Movement', read: 'มูฟเมินต์', th: 'การเคลื่อนไหว', cat: 'action' },
-      { word: 'Push', read: 'พุช', th: 'ผลัก / ดัน', cat: 'action' },
-      { word: 'Pull', read: 'พูล', th: 'ดึง / ลาก', cat: 'action' },
-      { word: 'Object', read: 'ออบเจ็กต์', th: 'วัตถุ', cat: 'object' },
-      { word: 'Sink', read: 'ซิงก์', th: 'จม', cat: 'science' },
-      { word: 'Glass', read: 'กลาส', th: 'แก้ว / กระจก', cat: 'object' },
-      { word: 'Different', read: 'ดิฟเฟอเรินต์', th: 'แตกต่าง', cat: 'science' },
-      { word: 'Circle', read: 'เซอร์เคิล', th: 'วงกลม', cat: 'math' },
-      { word: 'Triangle', read: 'ไทรแองเกิล', th: 'สามเหลี่ยม', cat: 'math' },
-      { word: 'Shape', read: 'เชพ', th: 'รูปร่าง', cat: 'math' },
-      { word: 'Square', read: 'สแควร์', th: 'สี่เหลี่ยมจัตุรัส', cat: 'math' },
-      { word: 'Count', read: 'เคานต์', th: 'นับ', cat: 'math' },
-      { word: 'Measure', read: 'เมเชอร์', th: 'วัด / ชั่ง / ตวง', cat: 'math' },
-      { word: 'Equal', read: 'อีควัล', th: 'เท่ากับ', cat: 'math' },
-      { word: 'Subtract', read: 'ซับแทร็กต์', th: 'ลบ', cat: 'math' },
-      { word: 'Add', read: 'แอด', th: 'บวก / เพิ่ม', cat: 'math' },
-      { word: 'Half', read: 'ฮาล์ฟ', th: 'ครึ่ง', cat: 'math' },
-      { word: 'Should', read: 'ชูด', th: 'ควรจะ', cat: 'action' },
-      { word: 'Public', read: 'พับลิก', th: 'สาธารณะ', cat: 'place' },
-      { word: 'Park', read: 'พาร์ก', th: 'จอดรถ', cat: 'place' },
-      { word: 'Flight', read: 'ไฟลต์', th: 'เที่ยวบิน', cat: 'object' },
-      { word: 'Protect', read: 'โพรเท็กต์', th: 'ปกป้อง', cat: 'action' },
-      { word: 'Instruction', read: 'อินสตรักชัน', th: 'คำแนะนำ', cat: 'object' },
-      { word: 'Pour', read: 'พอร์', th: 'เท / ริน', cat: 'action' },
-      { word: 'Shake', read: 'เชก', th: 'สั่น / เขย่า', cat: 'action' },
-      { word: 'Happen', read: 'แฮพเพิน', th: 'เกิดขึ้น', cat: 'action' },
-      { word: 'Event', read: 'อิเวนต์', th: 'เหตุการณ์', cat: 'action' },
-      { word: 'Community', read: 'คะมิวนิที', th: 'ชุมชน', cat: 'place' },
-      { word: 'Youth', read: 'ยูธ', th: 'เยาวชน', cat: 'people' },
-      { word: 'Practise', read: 'แพรกทิส', th: 'ฝึกหัด', cat: 'action' },
-      { word: 'Emergency', read: 'อิเมอร์เจินซี', th: 'ฉุกเฉิน', cat: 'science' },
-      { word: 'Danger', read: 'เดนเจอร์', th: 'อันตราย', cat: 'science' },
-      { word: 'Teaspoon', read: 'ทีสปูน', th: 'ช้อนชา', cat: 'object' },
-      { word: 'Liquid', read: 'ลิควิด', th: 'ของเหลว', cat: 'science' },
-      { word: 'Roll', read: 'โรล', th: 'กลิ้ง / ม้วน', cat: 'action' },
-      { word: 'Natural', read: 'แนเชอรัล', th: 'ธรรมชาติ', cat: 'nature' },
-      { word: 'Save', read: 'เซฟ', th: 'ทำให้ปลอดภัย', cat: 'action' },
-      { word: 'Planet', read: 'แพลเน็ต', th: 'ดาวเคราะห์', cat: 'nature' },
-      { word: 'Place', read: 'เพลช', th: 'สถานที่', cat: 'place' },
-      { word: 'Travel', read: 'แทรเวล', th: 'เดินทาง', cat: 'action' },
-      { word: 'Fail', read: 'เฟล', th: 'ล้มเหลว', cat: 'action' },
-      { word: 'Choose', read: 'ชูช', th: 'เลือก', cat: 'action' },
-      { word: 'Program', read: 'โพรแกรม', th: 'รายการ', cat: 'object' },
-      { word: 'Machine', read: 'มะซีน', th: 'เครื่องจักร', cat: 'object' },
-      { word: 'Device', read: 'ดิไวซ์', th: 'อุปกรณ์', cat: 'object' },
-      { word: 'Data', read: 'เดตา', th: 'ข้อมูล', cat: 'math' },
-      { word: 'Report', read: 'รีพอร์ต', th: 'รายงาน', cat: 'object' },
-      { word: 'Use', read: 'ยูช', th: 'ใช้', cat: 'action' },
-      { word: 'Search', read: 'เชิร์ช', th: 'ค้นหา', cat: 'action' },
-      { word: 'Information', read: 'อินฟอร์เมชัน', th: 'ข้อมูล / ข่าวสาร', cat: 'object' },
-      { word: 'Store', read: 'สตอร์', th: 'เก็บ', cat: 'action' },
-      { word: 'Picture', read: 'พิกเชอร์', th: 'รูปภาพ', cat: 'object' },
-      { word: 'Tool', read: 'ทูล', th: 'เครื่องมือ', cat: 'object' },
-      { word: 'Fix', read: 'ฟิกซ์', th: 'ซ่อม', cat: 'action' },
-      { word: 'Communicate', read: 'คะมิวนิเคต', th: 'สื่อสาร', cat: 'action' },
-      { word: 'Type', read: 'ไทป์', th: 'ชนิด', cat: 'science' },
-      { word: 'Part', read: 'พาร์ต', th: 'ส่วนประกอบ', cat: 'object' },
-      { word: 'Symbol', read: 'ซิมเบิล', th: 'สัญลักษณ์', cat: 'object' },
-      { word: 'Screen', read: 'สกรีน', th: 'จอภาพ', cat: 'object' },
-      { word: 'Turn On', read: 'เทิร์น ออน', th: 'เปิด', cat: 'action' },
-      { word: 'Turn Off', read: 'เทิร์น ออฟ', th: 'ปิด', cat: 'action' },
-      { word: 'Button', read: 'บัทเทิน', th: 'ปุ่ม', cat: 'object' },
-      { word: 'Remember', read: 'รีเมมเบอร์', th: 'จำ', cat: 'action' },
-      { word: 'Step', read: 'สเต็ป', th: 'ขั้นตอน', cat: 'math' },
-      { word: 'Shut Down', read: 'ชัต ดาวน์', th: 'ปิดเครื่อง', cat: 'action' },
-      { word: 'Copy', read: 'คอพพี', th: 'สำเนา', cat: 'object' },
-      { word: 'Print Out', read: 'พรินต์ เอาต์', th: 'พิมพ์ออกมา', cat: 'action' },
-      { word: 'Problem', read: 'พรอบเล็ม', th: 'ปัญหา', cat: 'science' },
-      { word: 'Solve', read: 'ซอล์ฟ', th: 'แก้ปัญหา', cat: 'action' },
-      { word: 'Skill', read: 'สกิล', th: 'ทักษะ', cat: 'people' },
-      { word: 'Sick', read: 'ซิก', th: 'ป่วย', cat: 'people' },
-      { word: 'Become', read: 'บิคัม', th: 'กลายเป็น', cat: 'science' },
-      { word: 'Corner', read: 'คอร์เนอร์', th: 'มุม', cat: 'math' },
-      { word: 'Combine', read: 'คัมไบน์', th: 'รวม', cat: 'math' },
-      { word: 'Equals', read: 'อีควัลซ', th: 'เท่ากับ (=)', cat: 'math' },
-      { word: 'Cylinder', read: 'ซิลินเดอร์', th: 'รูปทรงกระบอก', cat: 'math' },
-      { word: 'Cuboid', read: 'คิวบอยด์', th: 'ทรงสี่เหลี่ยมมุมฉาก', cat: 'math' },
-      { word: 'Digit', read: 'ดิจิต', th: 'เลขโดด', cat: 'math' },
-      { word: 'Sphere', read: 'สเฟียร์', th: 'รูปทรงกลม', cat: 'math' },
-      { word: 'Pentagon', read: 'เพนทะกอน', th: 'รูปห้าเหลี่ยม', cat: 'math' },
-      { word: 'Hexagon', read: 'เฮกซะกอน', th: 'รูปหกเหลี่ยม', cat: 'math' },
-      { word: 'Between', read: 'บิทวีน', th: 'ระหว่าง', cat: 'math' },
-      { word: 'Fraction', read: 'แฟรกชัน', th: 'เศษส่วน', cat: 'math' },
-      { word: 'Hour Hand', read: 'เอาเออร์ แฮนด์', th: 'เข็มชั่วโมง', cat: 'math' },
-      { word: 'Minute Hand', read: 'มินิต แฮนด์', th: 'เข็มนาที', cat: 'math' },
-      { word: 'Length', read: 'เลงธ์', th: 'ความยาว', cat: 'math' },
-      { word: 'Height', read: 'ไฮต์', th: 'ความสูง', cat: 'math' },
-      { word: 'Total', read: 'โทเทิล', th: 'ผลรวม', cat: 'math' },
-      { word: 'Value', read: 'แวลยู', th: 'ค่า', cat: 'math' },
-      { word: 'Heat', read: 'ฮีต', th: 'ความร้อน', cat: 'science' },
-      { word: 'Leather', read: 'เลธเธอร์', th: 'หนังสัตว์', cat: 'science' },
-      { word: 'Living Thing', read: 'ลิฟวิง ธิง', th: 'สิ่งมีชีวิต', cat: 'nature' },
-      { word: 'Human', read: 'ฮิวแมน', th: 'มนุษย์', cat: 'people' },
-      { word: 'Iron', read: 'ไอเอิร์น', th: 'เหล็ก', cat: 'science' },
-      { word: 'Leaf', read: 'ลีฟ', th: 'ใบไม้', cat: 'nature' },
-      { word: 'Magnet', read: 'แมกเน็ต', th: 'แม่เหล็ก', cat: 'science' },
-      { word: 'Not Alive', read: 'นอต อะไลฟ์', th: 'ไม่มีชีวิต', cat: 'science' },
-      { word: 'Properties', read: 'พรอพเพอร์ทีช', th: 'คุณสมบัติ', cat: 'science' },
-      { word: 'Pupil', read: 'พิวพิล', th: 'รูม่านตา', cat: 'people' },
-      { word: 'Rough', read: 'รัฟ', th: 'ขรุขระ / หยาบ', cat: 'science' },
-      { word: 'Salty', read: 'ซอลที', th: 'เค็ม', cat: 'science' },
-      { word: 'Sight', read: 'ไซต์', th: 'การมองเห็น', cat: 'people' },
-      { word: 'Similar', read: 'ซิมิเลอร์', th: 'คล้ายคลึง', cat: 'science' },
-      { word: 'Slippery', read: 'สลิพเพอรี', th: 'ลื่น', cat: 'science' },
-      { word: 'Smell', read: 'สเมล', th: 'ดมกลิ่น', cat: 'people' },
-      { word: 'Space', read: 'สเปซ', th: 'อวกาศ', cat: 'nature' },
-      { word: 'Steel', read: 'สตีล', th: 'เหล็กกล้า', cat: 'science' },
-      { word: 'Surface', read: 'เซอร์ฟิส', th: 'พื้นผิว', cat: 'science' },
-      { word: 'Touch', read: 'ทัช', th: 'สัมผัส', cat: 'people' },
-      { word: 'Texture', read: 'เท็กซ์เชอร์', th: 'ลักษณะพื้นผิว', cat: 'science' }
+    const VOCAB = [
+      { word: 'Beach', read: 'บีช', th: 'ชายหาด' },
+      { word: 'Towel', read: 'ทาวเอิล', th: 'ผ้าเช็ดตัว' },
+      { word: 'Shell', read: 'เชลล์', th: 'เปลือกหอย' },
+      { word: 'Sunglasses', read: 'ชันกลาสซิส', th: 'แว่นกันแดด' },
+      { word: 'Sand', read: 'แซนด์', th: 'ทราย' },
+      { word: 'Children', read: 'ชิลเดร็น', th: 'เด็กๆ' },
+      { word: 'Tube', read: 'ทูบ', th: 'หลอด' },
+      { word: 'Float', read: 'โฟลต', th: 'ลอย' },
+      { word: 'Race', read: 'เรซ', th: 'แข่งขัน' },
+      { word: 'Whistle', read: 'วิสเซิล', th: 'นกหวีด' },
+      { word: 'River', read: 'ริเวอร์', th: 'แม่น้ำ' },
+      { word: 'Mask', read: 'แมสก์', th: 'หน้ากาก' },
+      { word: 'City', read: 'ซิดี', th: 'เมืองใหญ่' },
+      { word: 'Bridge', read: 'บริดจ์', th: 'สะพาน' },
+      { word: 'Shop', read: 'ช็อป', th: 'ร้านค้า' },
+      { word: 'Market', read: 'มาร์เก็ต', th: 'ตลาด' },
+      { word: 'Traffic Lights', read: 'แทรฟฟิก ไลตส์', th: 'สัญญาณไฟจราจร' },
+      { word: 'Helicopter', read: 'เฮลิคอปเทอร์', th: 'เฮลิคอปเตอร์' },
+      { word: 'Balloon', read: 'บะลูน', th: 'บอลลูน' },
+      { word: 'Stairs', read: 'สแตร์ช', th: 'บันได' },
+      { word: 'Rain', read: 'เรน', th: 'ฝน' },
+      { word: 'Star', read: 'สตาร์', th: 'ดวงดาว' },
+      { word: 'Night', read: 'ไนต์', th: 'กลางคืน' },
+      { word: 'Torch', read: 'ทอร์ช', th: 'ไฟฉาย' },
+      { word: 'Fork', read: 'ฟอร์ก', th: 'ส้อม' },
+      { word: 'Trophy', read: 'โทรฟี', th: 'ถ้วยรางวัล' },
+      { word: 'Camera', read: 'แคเมอรา', th: 'กล้องถ่ายรูป' },
+      { word: 'Circle', read: 'เซอร์เคิล', th: 'วงกลม' },
+      { word: 'Triangle', read: 'ไทรแองเกิล', th: 'สามเหลี่ยม' },
+      { word: 'Square', read: 'สแควร์', th: 'สี่เหลี่ยมจัตุรัส' },
+      { word: 'Magnet', read: 'แมกเน็ต', th: 'แม่เหล็ก' },
+      { word: 'Space', read: 'สเปซ', th: 'อวกาศ' }
     ];
-
-    // สร้าง SVG ให้คำที่เหลืออัตโนมัติ (แสดงคำใบ้ภาษาไทย + กราฟิกหมวดหมู่ชัดเจน)
-    function makeAutoSVG(item) {
-      const palette = {
-        place: { bg: '#e0f2fe', fg: '#0284c7', shape: '<path d="M110 22 L152 54 H138 V86 H82 V54 H68 Z" fill="#0284c7"/>' },
-        object: { bg: '#ffe4e6', fg: '#e11d48', shape: '<rect x="76" y="28" width="68" height="54" rx="14" fill="#e11d48"/><circle cx="110" cy="55" r="14" fill="#fff"/>' },
-        nature: { bg: '#dcfce7', fg: '#16a34a', shape: '<circle cx="110" cy="46" r="24" fill="#16a34a"/><rect x="103" y="64" width="14" height="24" rx="4" fill="#92400e"/>' },
-        people: { bg: '#fef3c7', fg: '#d97706', shape: '<circle cx="110" cy="42" r="18" fill="#d97706"/><path d="M78 86 Q110 56 142 86 Z" fill="#f59e0b"/>' },
-        action: { bg: '#ede9fe', fg: '#7c3aed', shape: '<path d="M68 56 H144 M124 38 L148 56 L124 74" stroke="#7c3aed" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' },
-        math: { bg: '#ccfbf1', fg: '#0d9488', shape: '<polygon points="110,24 148,84 72,84" fill="#0d9488"/>' },
-        science: { bg: '#dbeafe', fg: '#2563eb', shape: '<path d="M110 22 C88 52 80 64 80 74 A30 30 0 0 0 140 74 C140 64 132 52 110 22 Z" fill="#2563eb"/>' }
-      };
-      const p = palette[item.cat] || palette.object;
-      return `<svg viewBox="0 0 220 140">
-        <rect x="12" y="10" width="196" height="120" rx="22" fill="${p.bg}" stroke="${p.fg}" stroke-width="3"/>
-        ${p.shape}
-        <text x="110" y="114" text-anchor="middle" fill="#0f172a" font-size="20" font-weight="900">${item.th}</text>
-      </svg>`;
-    }
 
     const trackEl = document.getElementById('track');
     const posSummary = document.getElementById('posSummary');
     const barEuro = document.getElementById('barEuro');
     const barDad = document.getElementById('barDad');
     const dadBarRow = document.getElementById('dadBarRow');
-    const svgStage = document.getElementById('svgStage');
+    const cardVisual = document.getElementById('cardVisual');
+    const cardImg = document.getElementById('cardImg');
+    const thBig = document.getElementById('thBig');
     const cardCaption = document.getElementById('cardCaption');
     const turnBadge = document.getElementById('turnBadge');
     const choicesEl = document.getElementById('choices');
     const feedbackEl = document.getElementById('feedback');
     const modeSelect = document.getElementById('modeSelect');
-    const poolSelect = document.getElementById('poolSelect');
     const speakBtn = document.getElementById('speakBtn');
     const restartBtn = document.getElementById('restartBtn');
     const winModal = document.getElementById('winModal');
@@ -535,19 +229,8 @@
     const playAgainBtn = document.getElementById('playAgainBtn');
 
     let state = { mode: '2p', turn: 0, pos: [0, 0], deck: [], currentQ: null, currentChoices: [], locked: false, lastWord: '' };
-
-    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
-
-    function getActiveVocab() {
-      if (poolSelect.value === 'illustrated') {
-        return WORDQUEST_VOCAB.filter(v => ART[v.word]);
-      }
-      if (poolSelect.value === 'starter') {
-        const filtered = WORDQUEST_VOCAB.filter(v => v.word.split(' ').length === 1 && v.word.length <= 7);
-        return filtered.length >= 4 ? filtered : WORDQUEST_VOCAB;
-      }
-      return WORDQUEST_VOCAB;
-    }
+    const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+    const slug = (w) => w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
     function buildTrack() {
       trackEl.innerHTML = '';
@@ -563,16 +246,11 @@
     }
 
     function renderTokens() {
-      for (let i = 0; i <= GOAL; i++) {
-        const el = document.getElementById('tok-' + i);
-        if (el) el.innerHTML = '';
-      }
-      const eEl = document.getElementById('tok-' + state.pos[0]);
-      if (eEl) eEl.innerHTML += `<span class="token euro">ยูโร</span>`;
+      for (let i = 0; i <= GOAL; i++) { const el = document.getElementById('tok-' + i); if (el) el.innerHTML = ''; }
+      document.getElementById('tok-' + state.pos[0]).innerHTML += `<span class="token euro">ยูโร</span>`;
       if (state.mode === '2p') {
         dadBarRow.style.display = 'flex';
-        const dEl = document.getElementById('tok-' + state.pos[1]);
-        if (dEl) dEl.innerHTML += `<span class="token dad">พ่อ</span>`;
+        document.getElementById('tok-' + state.pos[1]).innerHTML += `<span class="token dad">พ่อ</span>`;
         posSummary.textContent = `ยูโร: ${state.pos[0]}/${GOAL} · พ่อ: ${state.pos[1]}/${GOAL}`;
         barDad.style.width = `${(state.pos[1] / GOAL) * 100}%`;
       } else {
@@ -582,12 +260,19 @@
       barEuro.style.width = `${(state.pos[0] / GOAL) * 100}%`;
     }
 
+    function loadQuestionImage(word) {
+      const candidate = `images/${slug(word)}.png`;
+      cardVisual.classList.remove('has-img');
+      cardImg.onload = () => cardVisual.classList.add('has-img');
+      cardImg.onerror = () => cardVisual.classList.remove('has-img');
+      cardImg.src = candidate;
+    }
+
     function drawQuestion() {
-      const pool = getActiveVocab();
-      if (state.deck.length === 0) state.deck = shuffle(pool);
+      if (state.deck.length === 0) state.deck = shuffle(VOCAB);
       const q = state.deck.pop();
       state.currentQ = q;
-      const others = shuffle(pool.filter(v => v.word !== q.word)).slice(0, 3).map(v => v.word);
+      const others = shuffle(VOCAB.filter(v => v.word !== q.word)).slice(0, 3).map(v => v.word);
       state.currentChoices = shuffle([q.word, ...others]);
       state.locked = false;
 
@@ -595,8 +280,9 @@
       turnBadge.className = 'turn-badge ' + (isEuro ? 'euro' : 'dad');
       turnBadge.textContent = isEuro ? 'ตาของ ยูโร' : 'ตาของ พ่อ';
 
-      svgStage.innerHTML = ART[q.word] || makeAutoSVG(q);
-      cardCaption.textContent = ART[q.word] ? 'ทายคำศัพท์จากภาพ' : 'ทายคำศัพท์ภาษาอังกฤษ';
+      thBig.textContent = q.th;
+      cardCaption.textContent = 'ทายคำศัพท์ภาษาอังกฤษ';
+      loadQuestionImage(q.word);
 
       choicesEl.innerHTML = '';
       state.currentChoices.forEach((word) => {
@@ -613,8 +299,7 @@
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(word);
-        u.lang = 'en-US';
-        u.rate = 0.9;
+        u.lang = 'en-US'; u.rate = 0.9;
         window.speechSynthesis.speak(u);
       } catch {}
     }
@@ -633,50 +318,36 @@
         renderTokens();
         feedbackEl.textContent = `เก่งมาก! ${who} ตอบถูก — ${q.word} (${q.read}) = ${q.th} เดิน +1 ตา`;
         speakWord(q.word);
-
         if (state.pos[state.turn] >= GOAL) {
           setTimeout(() => {
             winTitle.textContent = `🏆 ${who} เข้าเส้นชัยแล้ว!`;
-            winDesc.textContent = state.mode === '2p'
-              ? `ผลสุดท้าย — ยูโร: ${state.pos[0]} ตา · พ่อ: ${state.pos[1]} ตา`
-              : `ยูโรผจญภัยครบ ${GOAL} ตาสำเร็จ!`;
+            winDesc.textContent = state.mode === '2p' ? `ยูโร: ${state.pos[0]} ตา · พ่อ: ${state.pos[1]} ตา` : `ครบ ${GOAL} ตาสำเร็จ!`;
             winModal.classList.remove('hidden');
           }, 550);
           return;
         }
       } else {
         btnEl.classList.add('wrong');
-        Array.from(choicesEl.children).forEach(b => {
-          if (b.textContent === q.word) b.classList.add('correct');
-        });
+        Array.from(choicesEl.children).forEach(b => { if (b.textContent === q.word) b.classList.add('correct'); });
         feedbackEl.textContent = `ยังไม่ถูกนะ คำตอบคือ ${q.word} (${q.read}) = ${q.th}`;
       }
-
       setTimeout(() => {
         if (state.mode === '2p') state.turn = state.turn === 0 ? 1 : 0;
         drawQuestion();
-      }, 1350);
+      }, 1300);
     }
 
     speakBtn.addEventListener('click', () => speakWord(state.lastWord || (state.currentQ && state.currentQ.word)));
-
     function startGame() {
       winModal.classList.add('hidden');
-      state.mode = modeSelect.value;
-      state.turn = 0;
-      state.pos = [0, 0];
-      state.deck = shuffle(getActiveVocab());
-      state.lastWord = '';
+      state.mode = modeSelect.value; state.turn = 0; state.pos = [0, 0];
+      state.deck = shuffle(VOCAB); state.lastWord = '';
       feedbackEl.textContent = 'ตอบถูกได้เดิน 1 ตา!';
-      buildTrack();
-      drawQuestion();
+      buildTrack(); drawQuestion();
     }
-
     modeSelect.addEventListener('change', startGame);
-    poolSelect.addEventListener('change', startGame);
     restartBtn.addEventListener('click', startGame);
     playAgainBtn.addEventListener('click', startGame);
-
     startGame();
   </script>
 </body>
