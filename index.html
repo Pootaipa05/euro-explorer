@@ -38,17 +38,12 @@
     .hud {
       width: 100%;
       max-width: 860px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       background: rgba(26, 49, 69, 0.94);
       border: 1px solid rgba(255,255,255,0.14);
       border-radius: 14px;
       padding: 10px 12px;
       font-weight: 700;
       font-size: 13px;
-      flex-wrap: wrap;
-      gap: 8px;
     }
     .controls-row {
       display: flex;
@@ -96,7 +91,7 @@
     }
     .bars { display: flex; flex-direction: column; gap: 5px; }
     .bar-row { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; }
-    .bar-label { width: 58px; flex-shrink: 0; }
+    .bar-label { width: 52px; flex-shrink: 0; }
     .bar-track {
       flex: 1;
       height: 10px;
@@ -108,11 +103,7 @@
     .bar-fill.euro { background: var(--euro); }
     .bar-fill.dad { background: var(--dad); }
 
-    .track-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 4px;
-    }
+    .track-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
     .track {
       display: grid;
       grid-template-columns: repeat(21, minmax(42px, 1fr));
@@ -175,17 +166,41 @@
     @media (max-width: 720px) {
       .game-card { grid-template-columns: 1fr; gap: 12px; }
     }
-    .canvas-box {
-      position: relative;
+
+    .card-visual {
       border-radius: 14px;
-      overflow: hidden;
       border: 2px solid rgba(255,209,102,0.45);
-      background: #0d1b26;
-      aspect-ratio: 16 / 10;
-      max-height: 270px;
-      width: 100%;
+      background: linear-gradient(180deg, #183a54, #0c1c29);
+      min-height: 195px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
     }
-    canvas { width: 100%; height: 100%; display: block; }
+    .svg-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-th {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+    .card-hint {
+      font-size: 12px;
+      color: #b8d6ea;
+    }
+
     .quiz-panel { display: flex; flex-direction: column; gap: 10px; }
     .turn-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .turn-badge {
@@ -286,13 +301,15 @@
   </div>
 
   <div class="game-card">
-    <div class="canvas-box">
-      <canvas id="scene" width="480" height="300"></canvas>
+    <div class="card-visual">
+      <div id="svgVisual" class="svg-badge"></div>
+      <div id="cardTh" class="card-th">ชายหาด</div>
+      <div class="card-hint">WordQuest Picture Clue</div>
     </div>
 
     <div class="quiz-panel">
       <div class="turn-row">
-        <div id="turnBadge" class="turn-badge euro">ตาของ ยูโร (Euro)</div>
+        <div id="turnBadge" class="turn-badge euro">ตาของ ยูโร</div>
         <span style="font-size:12px;color:#9ec0d8;">แตะเลือกคำตอบ</span>
       </div>
       <div id="choices" class="choices"></div>
@@ -311,207 +328,115 @@
   <script>
     const GOAL = 20;
     const WORDQUEST_VOCAB = [
-      { word: 'Beach', read: 'บีช', th: 'ชายหาด', icon: '🏖️' },
-      { word: 'Towel', read: 'ทาวเอิล', th: 'ผ้าเช็ดตัว', icon: '🏖️' },
-      { word: 'Shell', read: 'เชลล์', th: 'เปลือกหอย', icon: '🐚' },
-      { word: 'Sunglasses', read: 'ชันกลาสซิส', th: 'แว่นกันแดด', icon: '🕶️' },
-      { word: 'Sand', read: 'แซนด์', th: 'ทราย', icon: '⏳' },
-      { word: 'Children', read: 'ชิลเดร็น', th: 'เด็กๆ', icon: '🧒' },
-      { word: 'Tube', read: 'ทูบ', th: 'หลอด', icon: '🧴' },
-      { word: 'Float', read: 'โฟลต', th: 'ลอย', icon: '🛟' },
-      { word: 'Race', read: 'เรซ', th: 'แข่งขัน', icon: '🏃' },
-      { word: 'Whistle', read: 'วิสเซิล', th: 'นกหวีด', icon: '🪈' },
-      { word: 'Live', read: 'ลิฟ', th: 'อาศัยอยู่', icon: '🏠' },
-      { word: 'On Land', read: 'ออน แลนด์', th: 'บนบก', icon: '🌳' },
-      { word: 'River', read: 'ริเวอร์', th: 'แม่น้ำ', icon: '🏞️' },
-      { word: 'Say', read: 'เซย์', th: 'พูด', icon: '🗣️' },
-      { word: 'Stay', read: 'สเตย์', th: 'พักอยู่', icon: '🛏️' },
-      { word: 'Mask', read: 'แมสก์', th: 'หน้ากาก', icon: '😷' },
-      { word: 'City', read: 'ซิดี', th: 'เมืองใหญ่', icon: '🏙️' },
-      { word: 'Life', read: 'ไลฟ์', th: 'ชีวิต', icon: '💓' },
-      { word: 'Bridge', read: 'บริดจ์', th: 'สะพาน', icon: '🌉' },
-      { word: 'Shop', read: 'ช็อป', th: 'ร้านค้า / ซื้อของ', icon: '🛍️' },
-      { word: 'Pavement', read: 'เพฟเมินต์', th: 'ทางเท้า', icon: '🚶' },
-      { word: 'Market', read: 'มาร์เก็ต', th: 'ตลาด', icon: '🏪' },
-      { word: 'Traffic Lights', read: 'แทรฟฟิก ไลตส์', th: 'สัญญาณไฟจราจร', icon: '🚦' },
-      { word: 'Near', read: 'เนียร์', th: 'ใกล้', icon: '📍' },
-      { word: 'Far', read: 'ฟาร์', th: 'ไกล', icon: '🔭' },
-      { word: 'Opposite', read: 'ออพโพซิต', th: 'ตรงข้าม', icon: '↔️' },
-      { word: 'High', read: 'ไฮ', th: 'สูง', icon: '⬆️' },
-      { word: 'Low', read: 'โล', th: 'ต่ำ', icon: '⬇️' },
-      { word: 'Helicopter', read: 'เฮลิคอปเทอร์', th: 'เฮลิคอปเตอร์', icon: '🚁' },
-      { word: 'Escalator', read: 'เอสคะเลเทอร์', th: 'บันไดเลื่อน', icon: '🪜' },
-      { word: 'Balloon', read: 'บะลูน', th: 'บอลลูน', icon: '🎈' },
-      { word: 'Stairs', read: 'สแตร์ช', th: 'บันได', icon: '📶' },
-      { word: 'Floor', read: 'ฟลอร์', th: 'พื้น', icon: '🪵' },
-      { word: 'Soft', read: 'ซอฟต์', th: 'อ่อนนุ่ม', icon: '🧸' },
-      { word: 'Toy', read: 'ทอย', th: 'ของเล่น', icon: '🚂' },
-      { word: 'Bat', read: 'แบต', th: 'ไม้ตี / ค้างคาว', icon: '🦇' },
-      { word: 'Brother', read: 'บรัธเธอร์', th: 'พี่ชาย / น้องชาย', icon: '👦' },
-      { word: 'Sister', read: 'ซิสเทอร์', th: 'พี่สาว / น้องสาว', icon: '👧' },
-      { word: 'Grandmother', read: 'แกรนด์มัธเธอร์', th: 'คุณย่า / คุณยาย', icon: '👵' },
-      { word: 'Rain', read: 'เรน', th: 'ฝน / ฝนตก', icon: '🌧️' },
-      { word: 'Tear', read: 'เทียร์ / แทร์', th: 'น้ำตา / ฉีกขาด', icon: '😢' },
-      { word: 'Year', read: 'เยียร์', th: 'ปี', icon: '📅' },
-      { word: 'Star', read: 'สตาร์', th: 'ดวงดาว', icon: '⭐' },
-      { word: 'Stop', read: 'สต็อป', th: 'หยุด', icon: '🛑' },
-      { word: 'Cross', read: 'ครอส', th: 'ข้าม', icon: '🚸' },
-      { word: 'Sign', read: 'ไซน์', th: 'เครื่องหมาย', icon: '⚠️' },
-      { word: 'Action', read: 'แอ็กชัน', th: 'ท่าทาง', icon: '🏃' },
-      { word: 'Read', read: 'รีด', th: 'อ่าน', icon: '📖' },
-      { word: 'Write', read: 'ไรต์', th: 'เขียน', icon: '✍️' },
-      { word: 'Night', read: 'ไนต์', th: 'กลางคืน', icon: '🌙' },
-      { word: 'Torch', read: 'ทอร์ช', th: 'ไฟฉาย', icon: '🔦' },
-      { word: 'Tie', read: 'ไท', th: 'เน็คไท', icon: '👔' },
-      { word: 'Light', read: 'ไลต์', th: 'แสงสว่าง / เบา', icon: '💡' },
-      { word: 'Fork', read: 'ฟอร์ก', th: 'ส้อม', icon: '🍴' },
-      { word: 'Horn', read: 'ฮอร์น', th: 'เขา', icon: '🐂' },
-      { word: 'Storm', read: 'สตอร์ม', th: 'พายุ', icon: '⛈️' },
-      { word: 'Nice', read: 'ไนซ์', th: 'ดี / สวย', icon: '😊' },
-      { word: 'Take Photos', read: 'เทค โฟโทช', th: 'ถ่ายรูป', icon: '📷' },
-      { word: 'Hobby', read: 'ฮอบบี', th: 'งานอดิเรก', icon: '🎨' },
-      { word: 'Throw', read: 'โธร', th: 'ขว้าง / ปา', icon: '🤾' },
-      { word: 'Hit', read: 'ฮิต', th: 'ตี', icon: '🏏' },
-      { word: 'Like', read: 'ไลก์', th: 'ชอบ', icon: '👍' },
-      { word: 'Watch', read: 'วอตช์', th: 'ดู', icon: '📺' },
-      { word: 'Trophy', read: 'โทรฟี', th: 'ถ้วยรางวัล', icon: '🏆' },
-      { word: 'Thick', read: 'ธิก', th: 'หนา', icon: '📚' },
-      { word: 'Round', read: 'ราวนด์', th: 'กลม / รอบๆ', icon: '⚽' },
-      { word: 'Hard', read: 'ฮาร์ด', th: 'แข็ง / ยาก', icon: '🪨' },
-      { word: 'Camera', read: 'แคเมอรา', th: 'กล้องถ่ายรูป', icon: '📸' },
-      { word: 'Listen', read: 'ลิสเซิน', th: 'ฟัง', icon: '🎧' },
-      { word: 'Material', read: 'มะเทียเรียล', th: 'วัสดุ', icon: '🧱' },
-      { word: 'Metal', read: 'เมทัล', th: 'โลหะ', icon: '🔩' },
-      { word: 'Waterproof', read: 'วอเทอร์พรูฟ', th: 'กันน้ำ', icon: '☂️' },
-      { word: 'Change', read: 'เชนจ์', th: 'เปลี่ยน', icon: '🔄' },
-      { word: 'Fabric', read: 'แฟบริก', th: 'ผ้า / สิ่งทอ', icon: '🧶' },
-      { word: 'Wood', read: 'วุด', th: 'ไม้', icon: '🪵' },
-      { word: 'Plastic', read: 'พลาสติก', th: 'พลาสติก', icon: '🧴' },
-      { word: 'Paper', read: 'เพเพอร์', th: 'กระดาษ', icon: '📄' },
-      { word: 'Eat', read: 'อีต', th: 'กิน', icon: '🍎' },
-      { word: 'Crawl', read: 'ครอล', th: 'คลาน', icon: '🐛' },
-      { word: 'Twist', read: 'ทวิสต์', th: 'บิดเป็นเกลียว', icon: '🌀' },
-      { word: 'Stretch', read: 'สเตรตช์', th: 'ยืดออก', icon: '🙆' },
-      { word: 'Spin', read: 'สปิน', th: 'หมุน', icon: '🔃' },
-      { word: 'Movement', read: 'มูฟเมินต์', th: 'การเคลื่อนไหว', icon: '➡️' },
-      { word: 'Push', read: 'พุช', th: 'ผลัก / ดัน', icon: '📦' },
-      { word: 'Pull', read: 'พูล', th: 'ดึง / ลาก', icon: '🧲' },
-      { word: 'Object', read: 'ออบเจ็กต์', th: 'วัตถุ', icon: '🧊' },
-      { word: 'Sink', read: 'ซิงก์', th: 'จม', icon: '🪨' },
-      { word: 'Glass', read: 'กลาส', th: 'แก้ว / กระจก', icon: '🥛' },
-      { word: 'Different', read: 'ดิฟเฟอเรินต์', th: 'แตกต่าง', icon: '🍐' },
-      { word: 'Circle', read: 'เซอร์เคิล', th: 'วงกลม', icon: '🔵' },
-      { word: 'Triangle', read: 'ไทรแองเกิล', th: 'สามเหลี่ยม', icon: '🔺' },
-      { word: 'Shape', read: 'เชพ', th: 'รูปร่าง', icon: '🔷' },
-      { word: 'Square', read: 'สแควร์', th: 'สี่เหลี่ยมจัตุรัส', icon: '🟧' },
-      { word: 'Count', read: 'เคานต์', th: 'นับ', icon: '🔢' },
-      { word: 'Measure', read: 'เมเชอร์', th: 'วัด / ชั่ง / ตวง', icon: '📏' },
-      { word: 'Equal', read: 'อีควัล', th: 'เท่ากับ', icon: '🟰' },
-      { word: 'Subtract', read: 'ซับแทร็กต์', th: 'ลบ', icon: '➖' },
-      { word: 'Add', read: 'แอด', th: 'บวก / เพิ่ม', icon: '➕' },
-      { word: 'Half', read: 'ฮาล์ฟ', th: 'ครึ่ง', icon: '🌗' },
-      { word: 'Should', read: 'ชูด', th: 'ควรจะ', icon: '👍' },
-      { word: 'Public', read: 'พับลิก', th: 'สาธารณะ', icon: '🏛️' },
-      { word: 'Park', read: 'พาร์ก', th: 'จอดรถ', icon: '🅿️' },
-      { word: 'Flight', read: 'ไฟลต์', th: 'เที่ยวบิน', icon: '✈️' },
-      { word: 'Protect', read: 'โพรเท็กต์', th: 'ปกป้อง', icon: '🛡️' },
-      { word: 'Instruction', read: 'อินสตรักชัน', th: 'คำแนะนำ', icon: '📋' },
-      { word: 'Pour', read: 'พอร์', th: 'เท / ริน', icon: '🫗' },
-      { word: 'Shake', read: 'เชก', th: 'สั่น / เขย่า', icon: '🥤' },
-      { word: 'Happen', read: 'แฮพเพิน', th: 'เกิดขึ้น', icon: '💥' },
-      { word: 'Event', read: 'อิเวนต์', th: 'เหตุการณ์', icon: '🎉' },
-      { word: 'Community', read: 'คะมิวนิที', th: 'ชุมชน', icon: '🏘️' },
-      { word: 'Youth', read: 'ยูธ', th: 'เยาวชน', icon: '🧑' },
-      { word: 'Practise', read: 'แพรกทิส', th: 'ฝึกหัด', icon: '📝' },
-      { word: 'Emergency', read: 'อิเมอร์เจินซี', th: 'ฉุกเฉิน', icon: '🚑' },
-      { word: 'Danger', read: 'เดนเจอร์', th: 'อันตราย', icon: '⚠️' },
-      { word: 'Teaspoon', read: 'ทีสปูน', th: 'ช้อนชา', icon: '🥄' },
-      { word: 'Liquid', read: 'ลิควิด', th: 'ของเหลว', icon: '💧' },
-      { word: 'Roll', read: 'โรล', th: 'กลิ้ง / ม้วน', icon: '🟠' },
-      { word: 'Natural', read: 'แนเชอรัล', th: 'ธรรมชาติ', icon: '🌿' },
-      { word: 'Save', read: 'เซฟ', th: 'ทำให้ปลอดภัย', icon: '🤝' },
-      { word: 'Planet', read: 'แพลเน็ต', th: 'ดาวเคราะห์', icon: '🪐' },
-      { word: 'Place', read: 'เพลช', th: 'สถานที่', icon: '📌' },
-      { word: 'Travel', read: 'แทรเวล', th: 'เดินทาง', icon: '🧳' },
-      { word: 'Fail', read: 'เฟล', th: 'ล้มเหลว', icon: '❌' },
-      { word: 'Choose', read: 'ชูช', th: 'เลือก', icon: '🎯' },
-      { word: 'Program', read: 'โพรแกรม', th: 'รายการ', icon: '📺' },
-      { word: 'Machine', read: 'มะซีน', th: 'เครื่องจักร', icon: '⚙️' },
-      { word: 'Device', read: 'ดิไวซ์', th: 'อุปกรณ์', icon: '📱' },
-      { word: 'Data', read: 'เดตา', th: 'ข้อมูล', icon: '📊' },
-      { word: 'Report', read: 'รีพอร์ต', th: 'รายงาน', icon: '📋' },
-      { word: 'Use', read: 'ยูช', th: 'ใช้', icon: '✏️' },
-      { word: 'Search', read: 'เชิร์ช', th: 'ค้นหา', icon: '🔍' },
-      { word: 'Information', read: 'อินฟอร์เมชัน', th: 'ข้อมูล / ข่าวสาร', icon: 'ℹ️' },
-      { word: 'Store', read: 'สตอร์', th: 'เก็บ', icon: '📌' },
-      { word: 'Picture', read: 'พิกเชอร์', th: 'รูปภาพ', icon: '🖼️' },
-      { word: 'Tool', read: 'ทูล', th: 'เครื่องมือ', icon: '🔨' },
-      { word: 'Fix', read: 'ฟิกซ์', th: 'ซ่อม', icon: '🔧' },
-      { word: 'Communicate', read: 'คะมิวนิเคต', th: 'สื่อสาร', icon: '💬' },
-      { word: 'Type', read: 'ไทป์', th: 'ชนิด', icon: '🍎' },
-      { word: 'Part', read: 'พาร์ต', th: 'ส่วนประกอบ', icon: '🧩' },
-      { word: 'Symbol', read: 'ซิมเบิล', th: 'สัญลักษณ์', icon: '♻️' },
-      { word: 'Screen', read: 'สกรีน', th: 'จอภาพ', icon: '🖥️' },
-      { word: 'Turn On', read: 'เทิร์น ออน', th: 'เปิด', icon: '💡' },
-      { word: 'Turn Off', read: 'เทิร์น ออฟ', th: 'ปิด', icon: '🔌' },
-      { word: 'Button', read: 'บัทเทิน', th: 'ปุ่ม', icon: '🔘' },
-      { word: 'Remember', read: 'รีเมมเบอร์', th: 'จำ', icon: '🧠' },
-      { word: 'Step', read: 'สเต็ป', th: 'ขั้นตอน', icon: '🔢' },
-      { word: 'Shut Down', read: 'ชัต ดาวน์', th: 'ปิดเครื่อง', icon: '⏻' },
-      { word: 'Copy', read: 'คอพพี', th: 'สำเนา', icon: '📄' },
-      { word: 'Print Out', read: 'พรินต์ เอาต์', th: 'พิมพ์ออกมา', icon: '🖨️' },
-      { word: 'Problem', read: 'พรอบเล็ม', th: 'ปัญหา', icon: '❓' },
-      { word: 'Solve', read: 'ซอล์ฟ', th: 'แก้ปัญหา', icon: '✅' },
-      { word: 'Skill', read: 'สกิล', th: 'ทักษะ', icon: '🎨' },
-      { word: 'Sick', read: 'ซิก', th: 'ป่วย', icon: '🤒' },
-      { word: 'Become', read: 'บิคัม', th: 'กลายเป็น', icon: '🦋' },
-      { word: 'Corner', read: 'คอร์เนอร์', th: 'มุม', icon: '📐' },
-      { word: 'Combine', read: 'คัมไบน์', th: 'รวม', icon: '🧩' },
-      { word: 'Equals', read: 'อีควัลซ', th: 'เท่ากับ (=)', icon: '🟰' },
-      { word: 'Cylinder', read: 'ซิลินเดอร์', th: 'รูปทรงกระบอก', icon: '🥫' },
-      { word: 'Cuboid', read: 'คิวบอยด์', th: 'ทรงสี่เหลี่ยมมุมฉาก', icon: '📦' },
-      { word: 'Digit', read: 'ดิจิต', th: 'เลขโดด', icon: '7️⃣' },
-      { word: 'Sphere', read: 'สเฟียร์', th: 'รูปทรงกลม', icon: '⚽' },
-      { word: 'Pentagon', read: 'เพนทะกอน', th: 'รูปห้าเหลี่ยม', icon: '⬠' },
-      { word: 'Hexagon', read: 'เฮกซะกอน', th: 'รูปหกเหลี่ยม', icon: '⬡' },
-      { word: 'Between', read: 'บิทวีน', th: 'ระหว่าง', icon: '🌲' },
-      { word: 'Fraction', read: 'แฟรกชัน', th: 'เศษส่วน', icon: '½' },
-      { word: 'Hour Hand', read: 'เอาเออร์ แฮนด์', th: 'เข็มชั่วโมง', icon: '🕰️' },
-      { word: 'Minute Hand', read: 'มินิต แฮนด์', th: 'เข็มนาที', icon: '⏱️' },
-      { word: 'Length', read: 'เลงธ์', th: 'ความยาว', icon: '📏' },
-      { word: 'Height', read: 'ไฮต์', th: 'ความสูง', icon: '📊' },
-      { word: 'Total', read: 'โทเทิล', th: 'ผลรวม', icon: '🧮' },
-      { word: 'Value', read: 'แวลยู', th: 'ค่า', icon: '🔢' },
-      { word: 'Heat', read: 'ฮีต', th: 'ความร้อน', icon: '🔥' },
-      { word: 'Leather', read: 'เลธเธอร์', th: 'หนังสัตว์', icon: '👞' },
-      { word: 'Living Thing', read: 'ลิฟวิง ธิง', th: 'สิ่งมีชีวิต', icon: '🌱' },
-      { word: 'Human', read: 'ฮิวแมน', th: 'มนุษย์', icon: '🧍' },
-      { word: 'Iron', read: 'ไอเอิร์น', th: 'เหล็ก', icon: '🔩' },
-      { word: 'Leaf', read: 'ลีฟ', th: 'ใบไม้', icon: '🍃' },
-      { word: 'Magnet', read: 'แมกเน็ต', th: 'แม่เหล็ก', icon: '🧲' },
-      { word: 'Not Alive', read: 'นอต อะไลฟ์', th: 'ไม่มีชีวิต', icon: '🪨' },
-      { word: 'Properties', read: 'พรอพเพอร์ทีช', th: 'คุณสมบัติ', icon: '💧' },
-      { word: 'Pupil', read: 'พิวพิล', th: 'รูม่านตา', icon: '👁️' },
-      { word: 'Rough', read: 'รัฟ', th: 'ขรุขระ / หยาบ', icon: '⛰️' },
-      { word: 'Salty', read: 'ซอลที', th: 'เค็ม', icon: '🧂' },
-      { word: 'Sight', read: 'ไซต์', th: 'การมองเห็น', icon: '👀' },
-      { word: 'Similar', read: 'ซิมิเลอร์', th: 'คล้ายคลึง', icon: '✨' },
-      { word: 'Slippery', read: 'สลิพเพอรี', th: 'ลื่น', icon: '⛸️' },
-      { word: 'Smell', read: 'สเมล', th: 'ดมกลิ่น', icon: '👃' },
-      { word: 'Space', read: 'สเปซ', th: 'อวกาศ', icon: '🚀' },
-      { word: 'Steel', read: 'สตีล', th: 'เหล็กกล้า', icon: '⚙️' },
-      { word: 'Surface', read: 'เซอร์ฟิส', th: 'พื้นผิว', icon: '🧱' },
-      { word: 'Touch', read: 'ทัช', th: 'สัมผัส', icon: '👆' },
-      { word: 'Texture', read: 'เท็กซ์เชอร์', th: 'ลักษณะพื้นผิว', icon: '🧶' }
+      { word: 'Beach', read: 'บีช', th: 'ชายหาด', cat: 'place' },
+      { word: 'Towel', read: 'ทาวเอิล', th: 'ผ้าเช็ดตัว', cat: 'object' },
+      { word: 'Shell', read: 'เชลล์', th: 'เปลือกหอย', cat: 'nature' },
+      { word: 'Sunglasses', read: 'ชันกลาสซิส', th: 'แว่นกันแดด', cat: 'object' },
+      { word: 'Sand', read: 'แซนด์', th: 'ทราย', cat: 'nature' },
+      { word: 'Children', read: 'ชิลเดร็น', th: 'เด็กๆ', cat: 'people' },
+      { word: 'Tube', read: 'ทูบ', th: 'หลอด', cat: 'object' },
+      { word: 'Float', read: 'โฟลต', th: 'ลอย', cat: 'science' },
+      { word: 'Race', read: 'เรซ', th: 'แข่งขัน', cat: 'action' },
+      { word: 'Whistle', read: 'วิสเซิล', th: 'นกหวีด', cat: 'object' },
+      { word: 'Live', read: 'ลิฟ', th: 'อาศัยอยู่', cat: 'action' },
+      { word: 'On Land', read: 'ออน แลนด์', th: 'บนบก', cat: 'place' },
+      { word: 'River', read: 'ริเวอร์', th: 'แม่น้ำ', cat: 'nature' },
+      { word: 'Say', read: 'เซย์', th: 'พูด', cat: 'action' },
+      { word: 'Stay', read: 'สเตย์', th: 'พักอยู่', cat: 'action' },
+      { word: 'Mask', read: 'แมสก์', th: 'หน้ากาก', cat: 'object' },
+      { word: 'City', read: 'ซิดี', th: 'เมืองใหญ่', cat: 'place' },
+      { word: 'Life', read: 'ไลฟ์', th: 'ชีวิต', cat: 'science' },
+      { word: 'Bridge', read: 'บริดจ์', th: 'สะพาน', cat: 'place' },
+      { word: 'Shop', read: 'ช็อป', th: 'ร้านค้า / ซื้อของ', cat: 'place' },
+      { word: 'Pavement', read: 'เพฟเมินต์', th: 'ทางเท้า', cat: 'place' },
+      { word: 'Market', read: 'มาร์เก็ต', th: 'ตลาด', cat: 'place' },
+      { word: 'Traffic Lights', read: 'แทรฟฟิก ไลตส์', th: 'สัญญาณไฟจราจร', cat: 'object' },
+      { word: 'Near', read: 'เนียร์', th: 'ใกล้', cat: 'science' },
+      { word: 'Far', read: 'ฟาร์', th: 'ไกล', cat: 'science' },
+      { word: 'Opposite', read: 'ออพโพซิต', th: 'ตรงข้าม', cat: 'science' },
+      { word: 'High', read: 'ไฮ', th: 'สูง', cat: 'science' },
+      { word: 'Low', read: 'โล', th: 'ต่ำ', cat: 'science' },
+      { word: 'Helicopter', read: 'เฮลิคอปเทอร์', th: 'เฮลิคอปเตอร์', cat: 'object' },
+      { word: 'Escalator', read: 'เอสคะเลเทอร์', th: 'บันไดเลื่อน', cat: 'place' },
+      { word: 'Balloon', read: 'บะลูน', th: 'บอลลูน', cat: 'object' },
+      { word: 'Stairs', read: 'สแตร์ช', th: 'บันได', cat: 'place' },
+      { word: 'Floor', read: 'ฟลอร์', th: 'พื้น', cat: 'place' },
+      { word: 'Soft', read: 'ซอฟต์', th: 'อ่อนนุ่ม', cat: 'science' },
+      { word: 'Toy', read: 'ทอย', th: 'ของเล่น', cat: 'object' },
+      { word: 'Bat', read: 'แบต', th: 'ไม้ตี / ค้างคาว', cat: 'nature' },
+      { word: 'Brother', read: 'บรัธเธอร์', th: 'พี่ชาย / น้องชาย', cat: 'people' },
+      { word: 'Sister', read: 'ซิสเทอร์', th: 'พี่สาว / น้องสาว', cat: 'people' },
+      { word: 'Grandmother', read: 'แกรนด์มัธเธอร์', th: 'คุณย่า / คุณยาย', cat: 'people' },
+      { word: 'Rain', read: 'เรน', th: 'ฝน / ฝนตก', cat: 'nature' },
+      { word: 'Tear', read: 'เทียร์ / แทร์', th: 'น้ำตา / ฉีกขาด', cat: 'action' },
+      { word: 'Year', read: 'เยียร์', th: 'ปี', cat: 'math' },
+      { word: 'Star', read: 'สตาร์', th: 'ดวงดาว', cat: 'nature' },
+      { word: 'Stop', read: 'สต็อป', th: 'หยุด', cat: 'action' },
+      { word: 'Cross', read: 'ครอส', th: 'ข้าม', cat: 'action' },
+      { word: 'Sign', read: 'ไซน์', th: 'เครื่องหมาย', cat: 'object' },
+      { word: 'Action', read: 'แอ็กชัน', th: 'ท่าทาง', cat: 'action' },
+      { word: 'Read', read: 'รีด', th: 'อ่าน', cat: 'action' },
+      { word: 'Write', read: 'ไรต์', th: 'เขียน', cat: 'action' },
+      { word: 'Night', read: 'ไนต์', th: 'กลางคืน', cat: 'nature' },
+      { word: 'Torch', read: 'ทอร์ช', th: 'ไฟฉาย', cat: 'object' },
+      { word: 'Tie', read: 'ไท', th: 'เน็คไท', cat: 'object' },
+      { word: 'Light', read: 'ไลต์', th: 'แสงสว่าง / เบา', cat: 'science' },
+      { word: 'Fork', read: 'ฟอร์ก', th: 'ส้อม', cat: 'object' },
+      { word: 'Horn', read: 'ฮอร์น', th: 'เขา', cat: 'nature' },
+      { word: 'Storm', read: 'สตอร์ม', th: 'พายุ', cat: 'nature' },
+      { word: 'Nice', read: 'ไนซ์', th: 'ดี / สวย', cat: 'science' },
+      { word: 'Take Photos', read: 'เทค โฟโทช', th: 'ถ่ายรูป', cat: 'action' },
+      { word: 'Hobby', read: 'ฮอบบี', th: 'งานอดิเรก', cat: 'action' },
+      { word: 'Throw', read: 'โธร', th: 'ขว้าง / ปา', cat: 'action' },
+      { word: 'Hit', read: 'ฮิต', th: 'ตี', cat: 'action' },
+      { word: 'Like', read: 'ไลก์', th: 'ชอบ', cat: 'action' },
+      { word: 'Watch', read: 'วอตช์', th: 'ดู', cat: 'action' },
+      { word: 'Trophy', read: 'โทรฟี', th: 'ถ้วยรางวัล', cat: 'object' },
+      { word: 'Thick', read: 'ธิก', th: 'หนา', cat: 'science' },
+      { word: 'Round', read: 'ราวนด์', th: 'กลม / รอบๆ', cat: 'math' },
+      { word: 'Hard', read: 'ฮาร์ด', th: 'แข็ง / ยาก', cat: 'science' },
+      { word: 'Camera', read: 'แคเมอรา', th: 'กล้องถ่ายรูป', cat: 'object' },
+      { word: 'Listen', read: 'ลิสเซิน', th: 'ฟัง', cat: 'action' },
+      { word: 'Material', read: 'มะเทียเรียล', th: 'วัสดุ', cat: 'science' },
+      { word: 'Metal', read: 'เมทัล', th: 'โลหะ', cat: 'science' },
+      { word: 'Waterproof', read: 'วอเทอร์พรูฟ', th: 'กันน้ำ', cat: 'science' },
+      { word: 'Change', read: 'เชนจ์', th: 'เปลี่ยน', cat: 'action' },
+      { word: 'Fabric', read: 'แฟบริก', th: 'ผ้า / สิ่งทอ', cat: 'science' },
+      { word: 'Wood', read: 'วุด', th: 'ไม้', cat: 'science' },
+      { word: 'Plastic', read: 'พลาสติก', th: 'พลาสติก', cat: 'science' },
+      { word: 'Paper', read: 'เพเพอร์', th: 'กระดาษ', cat: 'science' },
+      { word: 'Circle', read: 'เซอร์เคิล', th: 'วงกลม', cat: 'math' },
+      { word: 'Triangle', read: 'ไทรแองเกิล', th: 'สามเหลี่ยม', cat: 'math' },
+      { word: 'Shape', read: 'เชพ', th: 'รูปร่าง', cat: 'math' },
+      { word: 'Square', read: 'สแควร์', th: 'สี่เหลี่ยมจัตุรัส', cat: 'math' },
+      { word: 'Count', read: 'เคานต์', th: 'นับ', cat: 'math' },
+      { word: 'Measure', read: 'เมเชอร์', th: 'วัด / ชั่ง / ตวง', cat: 'math' },
+      { word: 'Equal', read: 'อีควัล', th: 'เท่ากับ', cat: 'math' },
+      { word: 'Subtract', read: 'ซับแทร็กต์', th: 'ลบ', cat: 'math' },
+      { word: 'Add', read: 'แอด', th: 'บวก / เพิ่ม', cat: 'math' },
+      { word: 'Half', read: 'ฮาล์ฟ', th: 'ครึ่ง', cat: 'math' },
+      { word: 'Space', read: 'สเปซ', th: 'อวกาศ', cat: 'nature' },
+      { word: 'Planet', read: 'แพลเน็ต', th: 'ดาวเคราะห์', cat: 'nature' },
+      { word: 'Magnet', read: 'แมกเน็ต', th: 'แม่เหล็ก', cat: 'science' }
     ];
+
+    const SVG_ICONS = {
+      nature: `<svg width="56" height="56" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6" fill="#ffd166"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/></svg>`,
+      place: `<svg width="56" height="56" viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z" fill="#4cc9f0"/></svg>`,
+      object: `<svg width="56" height="56" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" fill="#ff70a6"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>`,
+      people: `<svg width="56" height="56" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#ffd166"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" fill="#52b788"/></svg>`,
+      action: `<svg width="56" height="56" viewBox="0 0 24 24" fill="none"><path d="M5 12h12m0 0-4-4m4 4-4 4" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      math: `<svg width="56" height="56" viewBox="0 0 24 24" fill="none"><polygon points="12,3 21,19 3,19" fill="#52b788"/></svg>`,
+      science: `<svg width="56" height="56" viewBox="0 0 24 24" fill="none"><path d="M12 3C7 9 5 12 5 15a7 7 0 0 0 14 0c0-3-2-6-7-12z" fill="#4cc9f0"/></svg>`
+    };
 
     const trackEl = document.getElementById('track');
     const posSummary = document.getElementById('posSummary');
     const barEuro = document.getElementById('barEuro');
     const barDad = document.getElementById('barDad');
     const dadBarRow = document.getElementById('dadBarRow');
-    const canvas = document.getElementById('scene');
-    const ctx = canvas.getContext('2d');
+    const svgVisual = document.getElementById('svgVisual');
+    const cardTh = document.getElementById('cardTh');
     const turnBadge = document.getElementById('turnBadge');
     const choicesEl = document.getElementById('choices');
     const feedbackEl = document.getElementById('feedback');
@@ -530,7 +455,7 @@
 
     function getActiveVocab() {
       if (poolSelect.value === 'starter') {
-        const filtered = WORDQUEST_VOCAB.filter(v => v.word.split(' ').length <= 2);
+        const filtered = WORDQUEST_VOCAB.filter(v => v.word.split(' ').length === 1);
         return filtered.length >= 4 ? filtered : WORDQUEST_VOCAB;
       }
       return WORDQUEST_VOCAB;
@@ -569,28 +494,6 @@
       barEuro.style.width = `${(state.pos[0] / GOAL) * 100}%`;
     }
 
-    function drawCardCanvas(item) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      bg.addColorStop(0, '#183a54');
-      bg.addColorStop(1, '#0c1c29');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = 'rgba(255,209,102,0.35)';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-
-      ctx.font = '86px system-ui, "Apple Color Emoji", "Segoe UI Emoji"';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(item.icon || '📘', canvas.width / 2, canvas.height / 2 - 22);
-
-      ctx.fillStyle = '#ffd166';
-      ctx.font = 'bold 26px system-ui';
-      ctx.fillText(item.th || '', canvas.width / 2, canvas.height - 46);
-    }
-
     function drawQuestion() {
       const pool = getActiveVocab();
       if (state.deck.length === 0) state.deck = shuffle(pool);
@@ -604,7 +507,8 @@
       turnBadge.className = 'turn-badge ' + (isEuro ? 'euro' : 'dad');
       turnBadge.textContent = isEuro ? 'ตาของ ยูโร' : 'ตาของ พ่อ';
 
-      drawCardCanvas(q);
+      svgVisual.innerHTML = SVG_ICONS[q.cat] || SVG_ICONS.object;
+      cardTh.textContent = q.th;
 
       choicesEl.innerHTML = '';
       state.currentChoices.forEach((word) => {
