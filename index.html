@@ -146,8 +146,10 @@
           <option value="1p">คนเดียว</option>
         </select>
         <select id="poolSelect">
-          <option value="all">คลังทั้งหมด (52 คำ)</option>
-          <option value="new20">ชุดใหม่ 20 คำ</option>
+          <option value="all">คลังทั้งหมด (72 คำ)</option>
+          <option value="batch2">ชุดใหม่ล่าสุด 20 คำ (021–040)</option>
+          <option value="batch1">ชุดก่อนหน้า 20 คำ (001–020)</option>
+          <option value="starter">ชุดเริ่มต้น 32 คำ</option>
         </select>
         <button id="speakBtn" type="button" class="btn secondary">🔊 ฟังเสียง</button>
         <button id="restartBtn" type="button" class="btn">เริ่มใหม่</button>
@@ -198,67 +200,85 @@
   <script>
     (function () {
       const GOAL = 20;
-      const NEW_20_WORDS = new Set([
-        'Live', 'On Land', 'Stay', 'Pavement', 'Escalator', 'Floor', 'Public', 'Park',
-        'Flight', 'Community', 'Place', 'Travel', 'Brother', 'Sister', 'Grandmother',
-        'Youth', 'Human', 'Skill', 'Sick', 'Pupil'
-      ]);
 
       const VOCAB = [
-        // ชุดเริ่มต้น 32 คำ
-        { word: 'Beach', read: 'บีช', th: 'ชายหาด' },
-        { word: 'Towel', read: 'ทาวเอิล', th: 'ผ้าเช็ดตัว' },
-        { word: 'Shell', read: 'เชลล์', th: 'เปลือกหอย' },
-        { word: 'Sunglasses', read: 'ชันกลาสซิส', th: 'แว่นกันแดด' },
-        { word: 'Sand', read: 'แซนด์', th: 'ทราย' },
-        { word: 'Children', read: 'ชิลเดร็น', th: 'เด็กๆ' },
-        { word: 'Tube', read: 'ทูบ', th: 'หลอด' },
-        { word: 'Float', read: 'โฟลต', th: 'ลอย' },
-        { word: 'Race', read: 'เรซ', th: 'แข่งขัน' },
-        { word: 'Whistle', read: 'วิสเซิล', th: 'นกหวีด' },
-        { word: 'River', read: 'ริเวอร์', th: 'แม่น้ำ' },
-        { word: 'Mask', read: 'แมสก์', th: 'หน้ากาก' },
-        { word: 'City', read: 'ซิดี', th: 'เมืองใหญ่' },
-        { word: 'Bridge', read: 'บริดจ์', th: 'สะพาน' },
-        { word: 'Shop', read: 'ช็อป', th: 'ร้านค้า' },
-        { word: 'Market', read: 'มาร์เก็ต', th: 'ตลาด' },
-        { word: 'Traffic Lights', read: 'แทรฟฟิก ไลตส์', th: 'สัญญาณไฟจราจร' },
-        { word: 'Helicopter', read: 'เฮลิคอปเทอร์', th: 'เฮลิคอปเตอร์' },
-        { word: 'Balloon', read: 'บะลูน', th: 'บอลลูน' },
-        { word: 'Stairs', read: 'สแตร์ช', th: 'บันได' },
-        { word: 'Rain', read: 'เรน', th: 'ฝน' },
-        { word: 'Star', read: 'สตาร์', th: 'ดวงดาว' },
-        { word: 'Night', read: 'ไนต์', th: 'กลางคืน' },
-        { word: 'Torch', read: 'ทอร์ช', th: 'ไฟฉาย' },
-        { word: 'Fork', read: 'ฟอร์ก', th: 'ส้อม' },
-        { word: 'Trophy', read: 'โทรฟี', th: 'ถ้วยรางวัล' },
-        { word: 'Camera', read: 'แคเมอรา', th: 'กล้องถ่ายรูป' },
-        { word: 'Circle', read: 'เซอร์เคิล', th: 'วงกลม' },
-        { word: 'Triangle', read: 'ไทรแองเกิล', th: 'สามเหลี่ยม' },
-        { word: 'Square', read: 'สแควร์', th: 'สี่เหลี่ยมจัตุรัส' },
-        { word: 'Magnet', read: 'แมกเน็ต', th: 'แม่เหล็ก' },
-        { word: 'Space', read: 'สเปซ', th: 'อวกาศ' },
-        // ชุดใหม่ 20 คำ
-        { word: 'Live', read: 'ลิฟ', th: 'อาศัยอยู่' },
-        { word: 'On Land', read: 'ออน แลนด์', th: 'บนบก' },
-        { word: 'Stay', read: 'สเตย์', th: 'พักอยู่' },
-        { word: 'Pavement', read: 'เพฟเมินต์', th: 'ทางเท้า' },
-        { word: 'Escalator', read: 'เอสคะเลเทอร์', th: 'บันไดเลื่อน' },
-        { word: 'Floor', read: 'ฟลอร์', th: 'พื้น' },
-        { word: 'Public', read: 'พับลิก', th: 'สาธารณะ' },
-        { word: 'Park', read: 'พาร์ก', th: 'จอดรถ' },
-        { word: 'Flight', read: 'ไฟลต์', th: 'เที่ยวบิน' },
-        { word: 'Community', read: 'คะมิวนิที', th: 'ชุมชน' },
-        { word: 'Place', read: 'เพลช', th: 'สถานที่' },
-        { word: 'Travel', read: 'แทรเวล', th: 'เดินทาง' },
-        { word: 'Brother', read: 'บรัธเธอร์', th: 'พี่ชาย / น้องชาย' },
-        { word: 'Sister', read: 'ซิสเทอร์', th: 'พี่สาว / น้องสาว' },
-        { word: 'Grandmother', read: 'แกรนด์มัธเธอร์', th: 'คุณย่า / คุณยาย' },
-        { word: 'Youth', read: 'ยูธ', th: 'เยาวชน' },
-        { word: 'Human', read: 'ฮิวแมน', th: 'มนุษย์' },
-        { word: 'Skill', read: 'สกิล', th: 'ทักษะ' },
-        { word: 'Sick', read: 'ซิก', th: 'ป่วย' },
-        { word: 'Pupil', read: 'พิวพิล', th: 'รูม่านตา' }
+        // ชุดเริ่มต้น 32 คำ (starter)
+        { word: 'Beach', read: 'บีช', th: 'ชายหาด', group: 'starter' },
+        { word: 'Towel', read: 'ทาวเอิล', th: 'ผ้าเช็ดตัว', group: 'starter' },
+        { word: 'Shell', read: 'เชลล์', th: 'เปลือกหอย', group: 'starter' },
+        { word: 'Sunglasses', read: 'ชันกลาสซิส', th: 'แว่นกันแดด', group: 'starter' },
+        { word: 'Sand', read: 'แซนด์', th: 'ทราย', group: 'starter' },
+        { word: 'Children', read: 'ชิลเดร็น', th: 'เด็กๆ', group: 'starter' },
+        { word: 'Tube', read: 'ทูบ', th: 'หลอด', group: 'starter' },
+        { word: 'Float', read: 'โฟลต', th: 'ลอย', group: 'starter' },
+        { word: 'Race', read: 'เรซ', th: 'แข่งขัน', group: 'starter' },
+        { word: 'Whistle', read: 'วิสเซิล', th: 'นกหวีด', group: 'starter' },
+        { word: 'River', read: 'ริเวอร์', th: 'แม่น้ำ', group: 'starter' },
+        { word: 'Mask', read: 'แมสก์', th: 'หน้ากาก', group: 'starter' },
+        { word: 'City', read: 'ซิดี', th: 'เมืองใหญ่', group: 'starter' },
+        { word: 'Bridge', read: 'บริดจ์', th: 'สะพาน', group: 'starter' },
+        { word: 'Shop', read: 'ช็อป', th: 'ร้านค้า', group: 'starter' },
+        { word: 'Market', read: 'มาร์เก็ต', th: 'ตลาด', group: 'starter' },
+        { word: 'Traffic Lights', read: 'แทรฟฟิก ไลตส์', th: 'สัญญาณไฟจราจร', group: 'starter' },
+        { word: 'Helicopter', read: 'เฮลิคอปเทอร์', th: 'เฮลิคอปเตอร์', group: 'starter' },
+        { word: 'Balloon', read: 'บะลูน', th: 'บอลลูน', group: 'starter' },
+        { word: 'Stairs', read: 'สแตร์ช', th: 'บันได', group: 'starter' },
+        { word: 'Rain', read: 'เรน', th: 'ฝน', group: 'starter' },
+        { word: 'Star', read: 'สตาร์', th: 'ดวงดาว', group: 'starter' },
+        { word: 'Night', read: 'ไนต์', th: 'กลางคืน', group: 'starter' },
+        { word: 'Torch', read: 'ทอร์ช', th: 'ไฟฉาย', group: 'starter' },
+        { word: 'Fork', read: 'ฟอร์ก', th: 'ส้อม', group: 'starter' },
+        { word: 'Trophy', read: 'โทรฟี', th: 'ถ้วยรางวัล', group: 'starter' },
+        { word: 'Camera', read: 'แคเมอรา', th: 'กล้องถ่ายรูป', group: 'starter' },
+        { word: 'Circle', read: 'เซอร์เคิล', th: 'วงกลม', group: 'starter' },
+        { word: 'Triangle', read: 'ไทรแองเกิล', th: 'สามเหลี่ยม', group: 'starter' },
+        { word: 'Square', read: 'สแควร์', th: 'สี่เหลี่ยมจัตุรัส', group: 'starter' },
+        { word: 'Magnet', read: 'แมกเน็ต', th: 'แม่เหล็ก', group: 'starter' },
+        { word: 'Space', read: 'สเปซ', th: 'อวกาศ', group: 'starter' },
+
+        // ชุดที่ 1: 20 คำ (001–020)
+        { word: 'Live', read: 'ลิฟ', th: 'อาศัยอยู่', group: 'batch1' },
+        { word: 'On Land', read: 'ออน แลนด์', th: 'บนบก', group: 'batch1' },
+        { word: 'Stay', read: 'สเตย์', th: 'พักอยู่', group: 'batch1' },
+        { word: 'Pavement', read: 'เพฟเมินต์', th: 'ทางเท้า', group: 'batch1' },
+        { word: 'Escalator', read: 'เอสคะเลเทอร์', th: 'บันไดเลื่อน', group: 'batch1' },
+        { word: 'Floor', read: 'ฟลอร์', th: 'พื้น', group: 'batch1' },
+        { word: 'Public', read: 'พับลิก', th: 'สาธารณะ', group: 'batch1' },
+        { word: 'Park', read: 'พาร์ก', th: 'จอดรถ', group: 'batch1' },
+        { word: 'Flight', read: 'ไฟลต์', th: 'เที่ยวบิน', group: 'batch1' },
+        { word: 'Community', read: 'คะมิวนิที', th: 'ชุมชน', group: 'batch1' },
+        { word: 'Place', read: 'เพลช', th: 'สถานที่', group: 'batch1' },
+        { word: 'Travel', read: 'แทรเวล', th: 'เดินทาง', group: 'batch1' },
+        { word: 'Brother', read: 'บรัธเธอร์', th: 'พี่ชาย / น้องชาย', group: 'batch1' },
+        { word: 'Sister', read: 'ซิสเทอร์', th: 'พี่สาว / น้องสาว', group: 'batch1' },
+        { word: 'Grandmother', read: 'แกรนด์มัธเธอร์', th: 'คุณย่า / คุณยาย', group: 'batch1' },
+        { word: 'Youth', read: 'ยูธ', th: 'เยาวชน', group: 'batch1' },
+        { word: 'Human', read: 'ฮิวแมน', th: 'มนุษย์', group: 'batch1' },
+        { word: 'Skill', read: 'สกิล', th: 'ทักษะ', group: 'batch1' },
+        { word: 'Sick', read: 'ซิก', th: 'ป่วย', group: 'batch1' },
+        { word: 'Pupil', read: 'พิวพิล', th: 'รูม่านตา', group: 'batch1' },
+
+        // ชุดที่ 2: 20 คำใหม่ล่าสุด (021–040)
+        { word: 'Sight', read: 'ไซต์', th: 'การมองเห็น', group: 'batch2' },
+        { word: 'Smell', read: 'สเมล', th: 'ดมกลิ่น', group: 'batch2' },
+        { word: 'Touch', read: 'ทัช', th: 'สัมผัส', group: 'batch2' },
+        { word: 'Say', read: 'เซย์', th: 'พูด', group: 'batch2' },
+        { word: 'Tear', read: 'เทียร์ / แทร์', th: 'น้ำตา / ฉีกขาด', group: 'batch2' },
+        { word: 'Stop', read: 'สต็อป', th: 'หยุด', group: 'batch2' },
+        { word: 'Cross', read: 'ครอส', th: 'ข้าม', group: 'batch2' },
+        { word: 'Action', read: 'แอ็กชัน', th: 'ท่าทาง', group: 'batch2' },
+        { word: 'Read', read: 'รีด', th: 'อ่าน', group: 'batch2' },
+        { word: 'Write', read: 'ไรต์', th: 'เขียน', group: 'batch2' },
+        { word: 'Take Photos', read: 'เทค โฟโทช', th: 'ถ่ายรูป', group: 'batch2' },
+        { word: 'Hobby', read: 'ฮอบบี', th: 'งานอดิเรก', group: 'batch2' },
+        { word: 'Throw', read: 'โธร', th: 'ขว้าง / ปา', group: 'batch2' },
+        { word: 'Hit', read: 'ฮิต', th: 'ตี', group: 'batch2' },
+        { word: 'Like', read: 'ไลก์', th: 'ชอบ', group: 'batch2' },
+        { word: 'Watch', read: 'วอตช์', th: 'ดู', group: 'batch2' },
+        { word: 'Listen', read: 'ลิสเซิน', th: 'ฟัง', group: 'batch2' },
+        { word: 'Change', read: 'เชนจ์', th: 'เปลี่ยน', group: 'batch2' },
+        { word: 'Eat', read: 'อีต', th: 'กิน / รับประทาน', group: 'batch2' },
+        { word: 'Crawl', read: 'ครอล', th: 'คลาน / เลื้อย', group: 'batch2' }
       ];
 
       const trackEl = document.getElementById('track');
@@ -346,10 +366,10 @@
       }
 
       function getPool() {
-        if (poolSelect.value === 'new20') {
-          return VOCAB.filter(function (v) { return NEW_20_WORDS.has(v.word); });
-        }
-        return VOCAB;
+        const selected = poolSelect.value;
+        if (selected === 'all') return VOCAB;
+        const filtered = VOCAB.filter(function (v) { return v.group === selected; });
+        return filtered.length >= 4 ? filtered : VOCAB;
       }
 
       function buildTrack() {
