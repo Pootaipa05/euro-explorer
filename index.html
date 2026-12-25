@@ -16,7 +16,13 @@
       --bad: #ff595e;
       --text: #f4f8fb;
     }
-    * { box-sizing: border-box; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       margin: 0;
       background: radial-gradient(circle at top, #22415c, var(--bg) 72%);
@@ -25,6 +31,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      min-height: 100vh;
       min-height: 100dvh;
       padding: 10px 10px calc(14px + env(safe-area-inset-bottom));
       gap: 10px;
@@ -34,7 +41,10 @@
       border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 10px 12px;
       font-weight: 700; font-size: 13px;
     }
-    .controls-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; width: 100%; justify-content: space-between; }
+    .controls-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      width: 100%; justify-content: space-between;
+    }
     .btn, select {
       background: var(--accent); color: #132230; border: none; border-radius: 10px;
       padding: 8px 11px; font-weight: 800; cursor: pointer; font-size: 12px; min-height: 36px;
@@ -47,7 +57,10 @@
       border: 2px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 10px 12px;
       display: flex; flex-direction: column; gap: 8px;
     }
-    .board-title { display: flex; justify-content: space-between; font-size: 12px; color: #cfe3f2; font-weight: 700; flex-wrap: wrap; gap: 6px; }
+    .board-title {
+      display: flex; justify-content: space-between; font-size: 12px;
+      color: #cfe3f2; font-weight: 700; flex-wrap: wrap; gap: 6px;
+    }
     .bars { display: flex; flex-direction: column; gap: 5px; }
     .bar-row { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; }
     .bar-label { width: 52px; flex-shrink: 0; }
@@ -64,7 +77,10 @@
     }
     .tile.checkpoint { border-color: rgba(255,209,102,0.55); color: #ffd166; font-weight: 700; }
     .tile.goal { background: linear-gradient(135deg, #ffd166, #f4a261); color: #132230; font-weight: 900; }
-    .tokens { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; pointer-events: none; }
+    .tokens {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1px; pointer-events: none;
+    }
     .token { padding: 1px 5px; border-radius: 999px; font-size: 9px; font-weight: 900; color: #0d1b26; }
     .token.euro { background: var(--euro); }
     .token.dad { background: var(--dad); }
@@ -79,8 +95,8 @@
     .card-visual {
       border-radius: 16px; border: 2px solid rgba(255,209,102,0.45);
       background: #ffffff; min-height: 230px; padding: 14px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
-      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; text-align: center; cursor: pointer;
     }
     .card-visual img { max-width: 100%; max-height: 165px; object-fit: contain; border-radius: 12px; display: none; }
     .card-visual.has-img img { display: block; }
@@ -103,12 +119,21 @@
       background: #223f59; color: #fff; border: 2px solid rgba(255,255,255,0.18);
       border-radius: 14px; padding: 14px 10px; min-height: 62px; font-size: 16px; font-weight: 800; cursor: pointer;
     }
-    .choice-btn.correct { background: var(--ok); color: #092015; }
-    .choice-btn.wrong { background: var(--bad); color: #fff; }
+    .choice-btn:active { transform: scale(0.97); }
+    .choice-btn.correct { background: var(--ok); color: #092015; border-color: #b7e4c7; }
+    .choice-btn.wrong { background: var(--bad); color: #fff; border-color: #ffb3b6; }
     .feedback { min-height: 36px; font-size: 13px; font-weight: 700; color: #d8ecfa; line-height: 1.45; }
-    .modal { position: fixed; inset: 0; background: rgba(8,16,24,0.86); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+
+    .modal {
+      position: fixed; inset: 0; background: rgba(8,16,24,0.86);
+      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 20;
+    }
     .hidden { display: none !important; }
-    .modal-box { background: #183044; border: 2px solid var(--accent); border-radius: 20px; padding: 24px; max-width: 420px; width: 100%; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+    .modal-box {
+      background: #183044; border: 2px solid var(--accent); border-radius: 20px;
+      padding: 24px; max-width: 420px; width: 100%; text-align: center;
+      display: flex; flex-direction: column; gap: 12px;
+    }
   </style>
 </head>
 <body>
@@ -124,8 +149,8 @@
           <option value="all">คลังทั้งหมด (52 คำ)</option>
           <option value="new20">ชุดใหม่ 20 คำ</option>
         </select>
-        <button id="speakBtn" class="btn secondary">🔊 ฟังเสียง</button>
-        <button id="restartBtn" class="btn">เริ่มใหม่</button>
+        <button id="speakBtn" type="button" class="btn secondary">🔊 ฟังเสียง</button>
+        <button id="restartBtn" type="button" class="btn">เริ่มใหม่</button>
       </div>
     </div>
   </div>
@@ -147,8 +172,8 @@
       <img id="cardImg" alt="ภาพโจทย์" />
       <div class="fallback-clue">
         <div class="sub">คำใบ้ภาษาไทย</div>
-        <div id="thBig" class="th-big">ชายหาด</div>
-        <div class="sub">ตรวจสอบไฟล์ใน images/ (รองรับ .png / .jpg / .webp)</div>
+        <div id="thBig" class="th-big">กำลังโหลด...</div>
+        <div class="sub">แตะที่การ์ดหรือปุ่ม 🔊 เพื่อฟังเสียง</div>
       </div>
       <div id="cardCaption" class="card-caption">ทายคำศัพท์ภาษาอังกฤษ</div>
     </div>
@@ -166,207 +191,335 @@
     <div class="modal-box">
       <h2 id="winTitle" style="margin:0;color:var(--accent);font-size:26px;">🏆 เข้าเส้นชัยแล้ว!</h2>
       <p id="winDesc" style="margin:0;color:#dcecf7;"></p>
-      <button id="playAgainBtn" class="btn" style="padding:13px 20px;font-size:16px;">เล่นอีกรอบ</button>
+      <button id="playAgainBtn" type="button" class="btn" style="padding:13px 20px;font-size:16px;">เล่นอีกรอบ</button>
     </div>
   </div>
 
   <script>
-    const GOAL = 20;
-    const NEW_20_WORDS = new Set([
-      'Live', 'On Land', 'Stay', 'Pavement', 'Escalator', 'Floor', 'Public', 'Park',
-      'Flight', 'Community', 'Place', 'Travel', 'Brother', 'Sister', 'Grandmother',
-      'Youth', 'Human', 'Skill', 'Sick', 'Pupil'
-    ]);
+    (function () {
+      const GOAL = 20;
+      const NEW_20_WORDS = new Set([
+        'Live', 'On Land', 'Stay', 'Pavement', 'Escalator', 'Floor', 'Public', 'Park',
+        'Flight', 'Community', 'Place', 'Travel', 'Brother', 'Sister', 'Grandmother',
+        'Youth', 'Human', 'Skill', 'Sick', 'Pupil'
+      ]);
 
-    const VOCAB = [
-      // ชุดเริ่มต้น 32 คำ
-      { word: 'Beach', read: 'บีช', th: 'ชายหาด' },
-      { word: 'Towel', read: 'ทาวเอิล', th: 'ผ้าเช็ดตัว' },
-      { word: 'Shell', read: 'เชลล์', th: 'เปลือกหอย' },
-      { word: 'Sunglasses', read: 'ชันกลาสซิส', th: 'แว่นกันแดด' },
-      { word: 'Sand', read: 'แซนด์', th: 'ทราย' },
-      { word: 'Children', read: 'ชิลเดร็น', th: 'เด็กๆ' },
-      { word: 'Tube', read: 'ทูบ', th: 'หลอด' },
-      { word: 'Float', read: 'โฟลต', th: 'ลอย' },
-      { word: 'Race', read: 'เรซ', th: 'แข่งขัน' },
-      { word: 'Whistle', read: 'วิสเซิล', th: 'นกหวีด' },
-      { word: 'River', read: 'ริเวอร์', th: 'แม่น้ำ' },
-      { word: 'Mask', read: 'แมสก์', th: 'หน้ากาก' },
-      { word: 'City', read: 'ซิดี', th: 'เมืองใหญ่' },
-      { word: 'Bridge', read: 'บริดจ์', th: 'สะพาน' },
-      { word: 'Shop', read: 'ช็อป', th: 'ร้านค้า' },
-      { word: 'Market', read: 'มาร์เก็ต', th: 'ตลาด' },
-      { word: 'Traffic Lights', read: 'แทรฟฟิก ไลตส์', th: 'สัญญาณไฟจราจร' },
-      { word: 'Helicopter', read: 'เฮลิคอปเทอร์', th: 'เฮลิคอปเตอร์' },
-      { word: 'Balloon', read: 'บะลูน', th: 'บอลลูน' },
-      { word: 'Stairs', read: 'สแตร์ช', th: 'บันได' },
-      { word: 'Rain', read: 'เรน', th: 'ฝน' },
-      { word: 'Star', read: 'สตาร์', th: 'ดวงดาว' },
-      { word: 'Night', read: 'ไนต์', th: 'กลางคืน' },
-      { word: 'Torch', read: 'ทอร์ช', th: 'ไฟฉาย' },
-      { word: 'Fork', read: 'ฟอร์ก', th: 'ส้อม' },
-      { word: 'Trophy', read: 'โทรฟี', th: 'ถ้วยรางวัล' },
-      { word: 'Camera', read: 'แคเมอรา', th: 'กล้องถ่ายรูป' },
-      { word: 'Circle', read: 'เซอร์เคิล', th: 'วงกลม' },
-      { word: 'Triangle', read: 'ไทรแองเกิล', th: 'สามเหลี่ยม' },
-      { word: 'Square', read: 'สแควร์', th: 'สี่เหลี่ยมจัตุรัส' },
-      { word: 'Magnet', read: 'แมกเน็ต', th: 'แม่เหล็ก' },
-      { word: 'Space', read: 'สเปซ', th: 'อวกาศ' },
-      // ชุดใหม่ 20 คำ
-      { word: 'Live', read: 'ลิฟ', th: 'อาศัยอยู่' },
-      { word: 'On Land', read: 'ออน แลนด์', th: 'บนบก' },
-      { word: 'Stay', read: 'สเตย์', th: 'พักอยู่' },
-      { word: 'Pavement', read: 'เพฟเมินต์', th: 'ทางเท้า' },
-      { word: 'Escalator', read: 'เอสคะเลเทอร์', th: 'บันไดเลื่อน' },
-      { word: 'Floor', read: 'ฟลอร์', th: 'พื้น' },
-      { word: 'Public', read: 'พับลิก', th: 'สาธารณะ' },
-      { word: 'Park', read: 'พาร์ก', th: 'จอดรถ' },
-      { word: 'Flight', read: 'ไฟลต์', th: 'เที่ยวบิน' },
-      { word: 'Community', read: 'คะมิวนิที', th: 'ชุมชน' },
-      { word: 'Place', read: 'เพลช', th: 'สถานที่' },
-      { word: 'Travel', read: 'แทรเวล', th: 'เดินทาง' },
-      { word: 'Brother', read: 'บรัธเธอร์', th: 'พี่ชาย / น้องชาย' },
-      { word: 'Sister', read: 'ซิสเทอร์', th: 'พี่สาว / น้องสาว' },
-      { word: 'Grandmother', read: 'แกรนด์มัธเธอร์', th: 'คุณย่า / คุณยาย' },
-      { word: 'Youth', read: 'ยูธ', th: 'เยาวชน' },
-      { word: 'Human', read: 'ฮิวแมน', th: 'มนุษย์' },
-      { word: 'Skill', read: 'สกิล', th: 'ทักษะ' },
-      { word: 'Sick', read: 'ซิก', th: 'ป่วย' },
-      { word: 'Pupil', read: 'พิวพิล', th: 'รูม่านตา' }
-    ];
+      const VOCAB = [
+        // ชุดเริ่มต้น 32 คำ
+        { word: 'Beach', read: 'บีช', th: 'ชายหาด' },
+        { word: 'Towel', read: 'ทาวเอิล', th: 'ผ้าเช็ดตัว' },
+        { word: 'Shell', read: 'เชลล์', th: 'เปลือกหอย' },
+        { word: 'Sunglasses', read: 'ชันกลาสซิส', th: 'แว่นกันแดด' },
+        { word: 'Sand', read: 'แซนด์', th: 'ทราย' },
+        { word: 'Children', read: 'ชิลเดร็น', th: 'เด็กๆ' },
+        { word: 'Tube', read: 'ทูบ', th: 'หลอด' },
+        { word: 'Float', read: 'โฟลต', th: 'ลอย' },
+        { word: 'Race', read: 'เรซ', th: 'แข่งขัน' },
+        { word: 'Whistle', read: 'วิสเซิล', th: 'นกหวีด' },
+        { word: 'River', read: 'ริเวอร์', th: 'แม่น้ำ' },
+        { word: 'Mask', read: 'แมสก์', th: 'หน้ากาก' },
+        { word: 'City', read: 'ซิดี', th: 'เมืองใหญ่' },
+        { word: 'Bridge', read: 'บริดจ์', th: 'สะพาน' },
+        { word: 'Shop', read: 'ช็อป', th: 'ร้านค้า' },
+        { word: 'Market', read: 'มาร์เก็ต', th: 'ตลาด' },
+        { word: 'Traffic Lights', read: 'แทรฟฟิก ไลตส์', th: 'สัญญาณไฟจราจร' },
+        { word: 'Helicopter', read: 'เฮลิคอปเทอร์', th: 'เฮลิคอปเตอร์' },
+        { word: 'Balloon', read: 'บะลูน', th: 'บอลลูน' },
+        { word: 'Stairs', read: 'สแตร์ช', th: 'บันได' },
+        { word: 'Rain', read: 'เรน', th: 'ฝน' },
+        { word: 'Star', read: 'สตาร์', th: 'ดวงดาว' },
+        { word: 'Night', read: 'ไนต์', th: 'กลางคืน' },
+        { word: 'Torch', read: 'ทอร์ช', th: 'ไฟฉาย' },
+        { word: 'Fork', read: 'ฟอร์ก', th: 'ส้อม' },
+        { word: 'Trophy', read: 'โทรฟี', th: 'ถ้วยรางวัล' },
+        { word: 'Camera', read: 'แคเมอรา', th: 'กล้องถ่ายรูป' },
+        { word: 'Circle', read: 'เซอร์เคิล', th: 'วงกลม' },
+        { word: 'Triangle', read: 'ไทรแองเกิล', th: 'สามเหลี่ยม' },
+        { word: 'Square', read: 'สแควร์', th: 'สี่เหลี่ยมจัตุรัส' },
+        { word: 'Magnet', read: 'แมกเน็ต', th: 'แม่เหล็ก' },
+        { word: 'Space', read: 'สเปซ', th: 'อวกาศ' },
+        // ชุดใหม่ 20 คำ
+        { word: 'Live', read: 'ลิฟ', th: 'อาศัยอยู่' },
+        { word: 'On Land', read: 'ออน แลนด์', th: 'บนบก' },
+        { word: 'Stay', read: 'สเตย์', th: 'พักอยู่' },
+        { word: 'Pavement', read: 'เพฟเมินต์', th: 'ทางเท้า' },
+        { word: 'Escalator', read: 'เอสคะเลเทอร์', th: 'บันไดเลื่อน' },
+        { word: 'Floor', read: 'ฟลอร์', th: 'พื้น' },
+        { word: 'Public', read: 'พับลิก', th: 'สาธารณะ' },
+        { word: 'Park', read: 'พาร์ก', th: 'จอดรถ' },
+        { word: 'Flight', read: 'ไฟลต์', th: 'เที่ยวบิน' },
+        { word: 'Community', read: 'คะมิวนิที', th: 'ชุมชน' },
+        { word: 'Place', read: 'เพลช', th: 'สถานที่' },
+        { word: 'Travel', read: 'แทรเวล', th: 'เดินทาง' },
+        { word: 'Brother', read: 'บรัธเธอร์', th: 'พี่ชาย / น้องชาย' },
+        { word: 'Sister', read: 'ซิสเทอร์', th: 'พี่สาว / น้องสาว' },
+        { word: 'Grandmother', read: 'แกรนด์มัธเธอร์', th: 'คุณย่า / คุณยาย' },
+        { word: 'Youth', read: 'ยูธ', th: 'เยาวชน' },
+        { word: 'Human', read: 'ฮิวแมน', th: 'มนุษย์' },
+        { word: 'Skill', read: 'สกิล', th: 'ทักษะ' },
+        { word: 'Sick', read: 'ซิก', th: 'ป่วย' },
+        { word: 'Pupil', read: 'พิวพิล', th: 'รูม่านตา' }
+      ];
 
-    const trackEl = document.getElementById('track');
-    const posSummary = document.getElementById('posSummary');
-    const barEuro = document.getElementById('barEuro');
-    const barDad = document.getElementById('barDad');
-    const dadBarRow = document.getElementById('dadBarRow');
-    const cardVisual = document.getElementById('cardVisual');
-    const cardImg = document.getElementById('cardImg');
-    const thBig = document.getElementById('thBig');
-    const cardCaption = document.getElementById('cardCaption');
-    const turnBadge = document.getElementById('turnBadge');
-    const choicesEl = document.getElementById('choices');
-    const feedbackEl = document.getElementById('feedback');
-    const modeSelect = document.getElementById('modeSelect');
-    const poolSelect = document.getElementById('poolSelect');
-    const speakBtn = document.getElementById('speakBtn');
-    const restartBtn = document.getElementById('restartBtn');
-    const winModal = document.getElementById('winModal');
-    const winTitle = document.getElementById('winTitle');
-    const winDesc = document.getElementById('winDesc');
-    const playAgainBtn = document.getElementById('playAgainBtn');
+      const trackEl = document.getElementById('track');
+      const posSummary = document.getElementById('posSummary');
+      const barEuro = document.getElementById('barEuro');
+      const barDad = document.getElementById('barDad');
+      const dadBarRow = document.getElementById('dadBarRow');
+      const cardVisual = document.getElementById('cardVisual');
+      const cardImg = document.getElementById('cardImg');
+      const thBig = document.getElementById('thBig');
+      const cardCaption = document.getElementById('cardCaption');
+      const turnBadge = document.getElementById('turnBadge');
+      const choicesEl = document.getElementById('choices');
+      const feedbackEl = document.getElementById('feedback');
+      const modeSelect = document.getElementById('modeSelect');
+      const poolSelect = document.getElementById('poolSelect');
+      const speakBtn = document.getElementById('speakBtn');
+      const restartBtn = document.getElementById('restartBtn');
+      const winModal = document.getElementById('winModal');
+      const winTitle = document.getElementById('winTitle');
+      const winDesc = document.getElementById('winDesc');
+      const playAgainBtn = document.getElementById('playAgainBtn');
 
-    let state = { mode: '2p', turn: 0, pos: [0, 0], deck: [], currentQ: null, currentChoices: [], locked: false };
-    let cachedVoices = [];
+      const state = {
+        mode: '2p',
+        turn: 0,
+        pos: [0, 0],
+        deck: [],
+        currentQ: null,
+        currentChoices: [],
+        locked: false
+      };
 
-    const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
-    const slug = (w) => w.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      let cachedVoices = [];
+      let imgReqId = 0;
+      let nextTurnTimer = null;
+      let winTimer = null;
 
-    function loadVoices() {
-      if (!('speechSynthesis' in window)) return;
-      cachedVoices = window.speechSynthesis.getVoices() || [];
-    }
-    if ('speechSynthesis' in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
-    function getPool() {
-      return poolSelect.value === 'new20'
-        ? VOCAB.filter(v => NEW_20_WORDS.has(v.word))
-        : VOCAB;
-    }
-
-    function buildTrack() {
-      trackEl.innerHTML = '';
-      for (let i = 0; i <= GOAL; i++) {
-        const tile = document.createElement('div');
-        const isGoal = i === GOAL;
-        const isCheckpoint = !isGoal && (i === 5 || i === 10 || i === 15);
-        tile.className = 'tile' + (isGoal ? ' goal' : isCheckpoint ? ' checkpoint' : '');
-        tile.innerHTML = `<span>${isGoal ? '🏁' : i}</span><div class="tokens" id="tok-${i}"></div>`;
-        trackEl.appendChild(tile);
-      }
-      renderTokens();
-    }
-
-    function renderTokens() {
-      for (let i = 0; i <= GOAL; i++) { const el = document.getElementById('tok-' + i); if (el) el.innerHTML = ''; }
-      document.getElementById('tok-' + state.pos[0]).innerHTML += `<span class="token euro">ยูโร</span>`;
-      if (state.mode === '2p') {
-        dadBarRow.style.display = 'flex';
-        document.getElementById('tok-' + state.pos[1]).innerHTML += `<span class="token dad">พ่อ</span>`;
-        posSummary.textContent = `ยูโร: ${state.pos[0]}/${GOAL} · พ่อ: ${state.pos[1]}/${GOAL}`;
-        barDad.style.width = `${(state.pos[1] / GOAL) * 100}%`;
-      } else {
-        dadBarRow.style.display = 'none';
-        posSummary.textContent = `ยูโร: ${state.pos[0]}/${GOAL}`;
-      }
-      barEuro.style.width = `${(state.pos[0] / GOAL) * 100}%`;
-    }
-
-    function loadQuestionImage(word) {
-      const base = `images/${slug(word)}`;
-      const exts = ['.png', '.jpg', '.jpeg', '.webp'];
-      let idx = 0;
-      cardVisual.classList.remove('has-img');
-
-      function tryNext() {
-        if (idx >= exts.length) {
-          cardVisual.classList.remove('has-img');
-          return;
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
         }
-        const src = `${base}${exts[idx++]}`;
-        cardImg.onload = () => cardVisual.classList.add('has-img');
-        cardImg.onerror = tryNext;
-        cardImg.src = src;
+        return copy;
       }
-      tryNext();
-    }
 
-    function speakWord(word) {
-      if (!('speechSynthesis' in window) || !word) return;
+      function slug(w) {
+        return String(w || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      }
+
+      function loadVoices() {
+        try {
+          if (window.speechSynthesis && typeof window.speechSynthesis.getVoices === 'function') {
+            cachedVoices = window.speechSynthesis.getVoices() || [];
+          }
+        } catch (e) {}
+      }
+
       try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(word);
-        const enVoice =
-          cachedVoices.find(v => /^en-US/i.test(v.lang)) ||
-          cachedVoices.find(v => /^en/i.test(v.lang));
-        if (enVoice) u.voice = enVoice;
-        u.lang = enVoice ? enVoice.lang : 'en-US';
-        u.rate = 0.9;
-        window.speechSynthesis.speak(u);
-      } catch {}
-    }
+        if (window.speechSynthesis) {
+          loadVoices();
+          if ('onvoiceschanged' in window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+          }
+        }
+      } catch (e) {}
 
-    function drawQuestion() {
-      const pool = getPool();
-      if (state.deck.length === 0) state.deck = shuffle(pool);
-      const q = state.deck.pop();
-      state.currentQ = q;
-      const others = shuffle(VOCAB.filter(v => v.word !== q.word)).slice(0, 3).map(v => v.word);
-      state.currentChoices = shuffle([q.word, ...others]);
-      state.locked = false;
+      function speakWord(word) {
+        if (!word) return;
+        try {
+          if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(word);
+          const enVoice =
+            cachedVoices.find(function (v) { return /^en-US/i.test(v.lang); }) ||
+            cachedVoices.find(function (v) { return /^en/i.test(v.lang); });
+          if (enVoice) u.voice = enVoice;
+          u.lang = enVoice ? enVoice.lang : 'en-US';
+          u.rate = 0.9;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
 
-      const isEuro = state.turn === 0;
-      turnBadge.className = 'turn-badge ' + (isEuro ? 'euro' : 'dad');
-      turnBadge.textContent = isEuro ? 'ตาของ ยูโร' : 'ตาของ พ่อ';
+      function getPool() {
+        if (poolSelect.value === 'new20') {
+          return VOCAB.filter(function (v) { return NEW_20_WORDS.has(v.word); });
+        }
+        return VOCAB;
+      }
 
-      thBig.textContent = q.th;
-      cardCaption.textContent = 'ทายคำศัพท์ภาษาอังกฤษ';
-      loadQuestionImage(q.word);
+      function buildTrack() {
+        trackEl.innerHTML = '';
+        for (let i = 0; i <= GOAL; i++) {
+          const tile = document.createElement('div');
+          const isGoal = i === GOAL;
+          const isCheckpoint = !isGoal && (i === 5 || i === 10 || i === 15);
+          tile.className = 'tile' + (isGoal ? ' goal' : isCheckpoint ? ' checkpoint' : '');
+          tile.innerHTML = '<span>' + (isGoal ? '🏁' : i) + '</span><div class="tokens" id="tok-' + i + '"></div>';
+          trackEl.appendChild(tile);
+        }
+        renderTokens();
+      }
 
-      choicesEl.innerHTML = '';
-      state.currentChoices.forEach((word) => {
-        const btn = document.createElement('button');
-        btn.className = 'choice-btn';
-        btn.textContent = word;
-        btn.addEventListener('click', () => handleAnswer(word, btn));
-        choicesEl.appendChild(btn);
+      function renderTokens() {
+        for (let i = 0; i <= GOAL; i++) {
+          const el = document.getElementById('tok-' + i);
+          if (el) el.innerHTML = '';
+        }
+        const euroTile = document.getElementById('tok-' + state.pos[0]);
+        if (euroTile) euroTile.innerHTML += '<span class="token euro">ยูโร</span>';
+
+        if (state.mode === '2p') {
+          dadBarRow.style.display = 'flex';
+          const dadTile = document.getElementById('tok-' + state.pos[1]);
+          if (dadTile) dadTile.innerHTML += '<span class="token dad">พ่อ</span>';
+          posSummary.textContent = 'ยูโร: ' + state.pos[0] + '/' + GOAL + ' · พ่อ: ' + state.pos[1] + '/' + GOAL;
+          barDad.style.width = ((state.pos[1] / GOAL) * 100) + '%';
+        } else {
+          dadBarRow.style.display = 'none';
+          posSummary.textContent = 'ยูโร: ' + state.pos[0] + '/' + GOAL;
+        }
+        barEuro.style.width = ((state.pos[0] / GOAL) * 100) + '%';
+      }
+
+      function loadQuestionImage(word) {
+        const myReq = ++imgReqId;
+        const base = 'images/' + slug(word);
+        const exts = ['.png', '.jpg', '.jpeg', '.webp'];
+        let idx = 0;
+        cardVisual.classList.remove('has-img');
+        cardImg.onload = null;
+        cardImg.onerror = null;
+
+        function tryNext() {
+          if (myReq !== imgReqId) return;
+          if (idx >= exts.length) {
+            cardVisual.classList.remove('has-img');
+            return;
+          }
+          const src = base + exts[idx++];
+          cardImg.onload = function () {
+            if (myReq !== imgReqId) return;
+            cardVisual.classList.add('has-img');
+          };
+          cardImg.onerror = tryNext;
+          cardImg.src = src;
+        }
+        tryNext();
+      }
+
+      function drawQuestion() {
+        const pool = getPool();
+        if (state.deck.length === 0) state.deck = shuffle(pool);
+        const q = state.deck.pop();
+        state.currentQ = q;
+
+        const others = shuffle(VOCAB.filter(function (v) { return v.word !== q.word; }))
+          .slice(0, 3)
+          .map(function (v) { return v.word; });
+
+        state.currentChoices = shuffle([q.word].concat(others));
+        state.locked = false;
+
+        const isEuro = state.turn === 0;
+        turnBadge.className = 'turn-badge ' + (isEuro ? 'euro' : 'dad');
+        turnBadge.textContent = isEuro ? 'ตาของ ยูโร' : 'ตาของ พ่อ';
+
+        thBig.textContent = q.th;
+        cardCaption.textContent = 'ทายคำศัพท์ภาษาอังกฤษ (แตะรูปเพื่อฟังเสียง)';
+        loadQuestionImage(q.word);
+
+        choicesEl.innerHTML = '';
+        state.currentChoices.forEach(function (word) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.textContent = word;
+          btn.addEventListener('click', function () {
+            handleAnswer(word, btn);
+          });
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(word, btnEl) {
+        if (state.locked || !state.currentQ) return;
+        state.locked = true;
+
+        const q = state.currentQ;
+        const who = state.turn === 0 ? 'ยูโร' : 'พ่อ';
+        cardCaption.textContent = q.word + ' · ' + q.th;
+
+        if (word === q.word) {
+          btnEl.classList.add('correct');
+          state.pos[state.turn] = Math.min(GOAL, state.pos[state.turn] + 1);
+          renderTokens();
+          feedbackEl.textContent = 'เก่งมาก! ' + who + ' ตอบถูก — ' + q.word + ' (' + q.read + ') = ' + q.th + ' เดิน +1 ตา';
+          speakWord(q.word);
+
+          if (state.pos[state.turn] >= GOAL) {
+            winTimer = setTimeout(function () {
+              winTitle.textContent = '🏆 ' + who + ' เข้าเส้นชัยแล้ว!';
+              winDesc.textContent = state.mode === '2p'
+                ? 'ยูโร: ' + state.pos[0] + ' ตา · พ่อ: ' + state.pos[1] + ' ตา'
+                : 'ครบ ' + GOAL + ' ตาสำเร็จ!';
+              winModal.classList.remove('hidden');
+            }, 550);
+            return;
+          }
+        } else {
+          btnEl.classList.add('wrong');
+          Array.prototype.forEach.call(choicesEl.children, function (b) {
+            if (b.textContent === q.word) b.classList.add('correct');
+          });
+          feedbackEl.textContent = 'ยังไม่ถูกนะ คำตอบคือ ' + q.word + ' (' + q.read + ') = ' + q.th;
+        }
+
+        nextTurnTimer = setTimeout(function () {
+          if (state.mode === '2p') state.turn = state.turn === 0 ? 1 : 0;
+          drawQuestion();
+        }, 1300);
+      }
+
+      function startGame() {
+        try {
+          clearTimeout(nextTurnTimer);
+          clearTimeout(winTimer);
+          winModal.classList.add('hidden');
+          state.mode = modeSelect.value;
+          state.turn = 0;
+          state.pos = [0, 0];
+          state.locked = false;
+          state.deck = shuffle(getPool());
+          feedbackEl.textContent = 'ตอบถูกได้เดิน 1 ตา!';
+          buildTrack();
+          drawQuestion();
+        } catch (err) {
+          feedbackEl.textContent = 'เกิดข้อผิดพลาด: ' + err.message;
+        }
+      }
+
+      speakBtn.addEventListener('click', function () {
+        if (state.currentQ) speakWord(state.currentQ.word);
       });
-    }
+      cardVisual.addEventListener('click', function () {
+        if (state.currentQ) speakWord(state.currentQ.word);
+      });
+      modeSelect.addEventListener('change', startGame);
+      poolSelect.addEventListener('change', startGame);
+      restartBtn.addEventListener('click', startGame);
+      playAgainBtn.addEventListener('click', startGame);
 
-    function handleAnswer(word, btnEl) {
-      if (state.locked || !state.currentQ) return;
-      state.locked = true;
-      const
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startGame);
+      } else {
+        startGame();
+      }
+    })();
+  </script>
+</body>
+</html>
